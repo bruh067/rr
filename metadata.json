@@ -1,0 +1,6 @@
+{
+  "name": "RACKROOT — Intelligence in Every Connection",
+  "description": "Enterprise corporate website and Microsoft Fluent Design System for RACKROOT, an IT infrastructure, cloud engineering, cybersecurity, and IoT technology solutions company.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
