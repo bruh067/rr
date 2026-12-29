@@ -70,7 +70,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-ink-900">
+    <div className="min-h-screen flex flex-col bg-white text-ink-900 overflow-x-clip">
       <Navbar onOpenDrawer={handleOpenDrawer} />
 
       <main className="flex-1">
@@ -102,15 +102,17 @@ export default function App() {
       />
 
       {/* Bottom-right floating stack: WhatsApp above Chatbot button above Cookie popup */}
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3 pointer-events-none">
+      <div className="fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] right-3.5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2 sm:gap-3 pointer-events-none">
         {!chatOpen && <WhatsAppButton onClick={() => setShowWhatsAppModal(true)} />}
         <ChatWidget onOpenDrawer={handleOpenDrawer} open={chatOpen} onOpenChange={setChatOpen} />
-        <CookieBanner
-          visible={showCookieBanner}
-          onAcceptAll={() => handleSaveCookies({ analytics: true, preferences: true })}
-          onDecline={() => handleSaveCookies({ analytics: false, preferences: false })}
-          onEdit={() => setShowCookieModal(true)}
-        />
+        <div className={chatOpen ? 'hidden sm:block' : 'block'}>
+          <CookieBanner
+            visible={showCookieBanner}
+            onAcceptAll={() => handleSaveCookies({ analytics: true, preferences: true })}
+            onDecline={() => handleSaveCookies({ analytics: false, preferences: false })}
+            onEdit={() => setShowCookieModal(true)}
+          />
+        </div>
       </div>
     </div>
   );

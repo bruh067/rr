@@ -139,30 +139,30 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-14">
         {searchOpen ? (
-          <div className="flex items-center gap-3 h-[54px] relative">
+          <div className="flex items-center gap-2 sm:gap-3 h-[54px] relative">
             <button
               type="button"
               onClick={() => {
                 setSearchOpen(false);
                 setQuery('');
               }}
-              className="flex items-center gap-2 shrink-0 pr-3 cursor-pointer"
+              className="hidden sm:flex items-center gap-2 shrink-0 pr-3 cursor-pointer"
               aria-label="RACKROOT Home"
             >
               <BrandMark size={22} />
-              <span className="hidden sm:inline font-display text-[15px] font-bold tracking-[0.06em] text-ink-950">
+              <span className="font-display text-[15px] font-bold tracking-[0.06em] text-ink-950">
                 RACKROOT
               </span>
             </button>
 
-            <div className="flex-1 flex items-center h-9 border border-ink-900 bg-white px-3">
+            <div className="flex-1 min-w-0 flex items-center h-9 border border-ink-900 bg-white px-2.5 sm:px-3">
               <input
                 ref={inputRef}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search solutions, industries, how we work..."
-                className="w-full text-[13px] text-ink-900 placeholder:text-ink-500 bg-transparent focus:outline-none"
+                placeholder="Search solutions, industries..."
+                className="w-full text-[16px] sm:text-[13px] text-ink-900 placeholder:text-ink-500 bg-transparent focus:outline-none"
                 aria-label="Search RACKROOT"
               />
               <Search className="w-4 h-4 text-ink-700 shrink-0 ml-2" aria-hidden="true" />
@@ -174,12 +174,12 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
                 setSearchOpen(false);
                 setQuery('');
               }}
-              className="h-9 px-4 text-[13px] text-ink-700 border border-ink-200 hover:bg-ink-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-9 px-3 sm:px-4 text-[13px] text-ink-700 border border-ink-200 hover:bg-ink-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               Cancel
             </button>
 
-            <div className="absolute left-0 right-0 top-[54px] bg-white border border-ink-150 fluent-shadow-md z-50 max-h-[380px] overflow-y-auto">
+            <div className="absolute left-0 right-0 top-[54px] bg-white border border-ink-150 fluent-shadow-md z-50 max-h-[65dvh] sm:max-h-[380px] overflow-y-auto overscroll-contain">
               {results.length === 0 ? (
                 <div className="px-5 py-6 text-[13px] text-ink-500">
                   No matching items found for “{query}”.
@@ -209,11 +209,11 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
             </div>
           </div>
         ) : (
-          <div className="flex items-center justify-between gap-4 h-[54px]">
-            <div className="flex items-center gap-7 min-w-0">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 h-[54px]">
+            <div className="flex items-center gap-2 sm:gap-4 lg:gap-7 min-w-0">
               <button
                 type="button"
-                className="lg:hidden inline-flex items-center justify-center w-9 h-9 text-ink-900 hover:bg-ink-50 cursor-pointer shrink-0"
+                className="lg:hidden inline-flex items-center justify-center w-9 h-9 -ml-1.5 text-ink-900 hover:bg-ink-50 active:bg-ink-100 rounded-[4px] cursor-pointer shrink-0"
                 aria-expanded={mobileOpen}
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                 onClick={() => setMobileOpen((prev) => !prev)}
@@ -227,11 +227,11 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
                   setMobileOpen(false);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-offset-4"
+                className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-offset-4"
                 aria-label="RACKROOT Home"
               >
                 <BrandMark size={22} />
-                <span className="font-display text-[16px] font-bold tracking-[0.06em] text-ink-950">
+                <span className="font-display text-[15px] sm:text-[16px] font-bold tracking-[0.06em] text-ink-950">
                   RACKROOT
                 </span>
               </button>
@@ -253,14 +253,14 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
               </nav>
             </div>
 
-            <div className="flex items-center gap-4 sm:gap-5 shrink-0">
+            <div className="flex items-center gap-2.5 sm:gap-5 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
                   setSearchOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 text-[13px] text-ink-700 hover:text-ink-950 cursor-pointer py-1 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 w-8 h-8 xl:w-auto xl:h-auto text-[13px] text-ink-700 hover:text-ink-950 cursor-pointer py-1 whitespace-nowrap shrink-0"
                 aria-label="Search RACKROOT"
               >
                 <span className="hidden xl:inline">Search</span>
@@ -273,7 +273,7 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
                   setMobileOpen(false);
                   onOpenDrawer({ kind: 'contact' });
                 }}
-                className="h-8 px-3.5 text-[13px] font-medium bg-brand-600 text-white hover:bg-brand-700 transition-colors duration-150 rounded-[2px] whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-8 px-2.5 sm:px-3.5 text-[12.5px] sm:text-[13px] font-medium bg-brand-600 text-white hover:bg-brand-700 transition-colors duration-150 rounded-[2px] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Contact Us
               </button>
@@ -283,7 +283,7 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-ink-150 bg-ink-50">
+        <div className="lg:hidden border-t border-ink-150 bg-ink-50 max-h-[calc(100dvh-56px)] overflow-y-auto overscroll-contain">
           <nav className="flex flex-col divide-y divide-ink-150" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <button
@@ -293,7 +293,7 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
                   setMobileOpen(false);
                   item.onClick();
                 }}
-                className="w-full text-left px-6 py-4 text-[15px] text-ink-900 hover:bg-white cursor-pointer"
+                className="w-full text-left px-5 sm:px-6 py-4 text-[15px] font-medium text-ink-900 hover:bg-white active:bg-ink-100 transition-colors cursor-pointer"
               >
                 {item.label}
               </button>
@@ -304,7 +304,7 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenDrawer({ kind: 'governance' });
               }}
-              className="w-full text-left px-6 py-4 text-[15px] text-ink-900 hover:bg-white cursor-pointer"
+              className="w-full text-left px-5 sm:px-6 py-4 text-[15px] font-medium text-ink-900 hover:bg-white active:bg-ink-100 transition-colors cursor-pointer"
             >
               Quality &amp; Security
             </button>

@@ -183,7 +183,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-heading"
@@ -194,10 +194,10 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[960px] max-h-[88vh] rounded-[14px] overflow-y-auto md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong hero-card-enter acrylic-scroll">
+      <div className="relative z-10 w-full max-w-[960px] max-h-[92dvh] md:max-h-[88vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong hero-card-enter acrylic-scroll">
         {/* Left Brand Cobalt Rail — smooth, zero grids */}
-        <aside className="shrink-0 w-full md:w-[276px] md:max-h-[88vh] md:overflow-y-auto bg-brand-600 text-white p-6 sm:p-7 flex flex-col justify-between gap-6 acrylic-scroll">
-          <div className="space-y-4">
+        <aside className="shrink-0 w-full md:w-[276px] md:max-h-[88vh] md:overflow-y-auto bg-brand-600 text-white p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 acrylic-scroll">
+          <div className="space-y-3 sm:space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-2">
                 <span className="inline-block text-[12px] font-medium text-teal-100">
@@ -205,7 +205,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                 </span>
                 <h2
                   id="drawer-heading"
-                  className="font-display text-[23px] sm:text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-white"
+                  className="font-display text-[21px] sm:text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-white"
                 >
                   {meta.title}
                 </h2>
@@ -225,7 +225,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
             {/* Module-internal controls only (never links to sibling modules) */}
             {topic.kind === 'delivery' && (
               <nav
-                className="pt-3 border-t border-white/20 flex md:flex-col gap-1 overflow-x-auto md:overflow-visible"
+                className="pt-3 border-t border-white/20 flex md:flex-col gap-1.5 md:gap-1 overflow-x-auto md:overflow-visible -mx-1 px-1 pb-1 md:mx-0 md:px-0 md:pb-0"
                 aria-label="Delivery stages"
               >
                 {DELIVERY_STAGES.map((st, idx) => {
@@ -257,7 +257,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
             {topic.kind === 'industries' && (
               <nav
-                className="pt-3 border-t border-white/20 flex md:flex-col gap-1 overflow-x-auto md:overflow-visible"
+                className="pt-3 border-t border-white/20 flex md:flex-col gap-1.5 md:gap-1 overflow-x-auto md:overflow-visible -mx-1 px-1 pb-1 md:mx-0 md:px-0 md:pb-0"
                 aria-label="Filter sectors"
               >
                 {INDUSTRY_FILTERS.map((f) => {
@@ -282,7 +282,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
             {topic.kind === 'strategy' && (
               <nav
-                className="pt-3 border-t border-white/20 flex md:flex-col gap-1 overflow-x-auto md:overflow-visible"
+                className="pt-3 border-t border-white/20 flex md:flex-col gap-1.5 md:gap-1 overflow-x-auto md:overflow-visible -mx-1 px-1 pb-1 md:mx-0 md:px-0 md:pb-0"
                 aria-label="Strategy focus"
               >
                 {STRATEGY_TABS.map((t) => {
@@ -335,7 +335,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
         </aside>
 
         {/* Right Frosted-Glass Content Pane */}
-        <div className="relative flex-1 min-w-0 min-h-0 md:max-h-[88vh] md:overflow-y-auto px-6 sm:px-8 pt-6 sm:pt-7 pb-8 acrylic-scroll">
+        <div className="relative flex-1 min-w-0 min-h-0 md:max-h-[88vh] md:overflow-y-auto px-5 sm:px-8 pt-5 sm:pt-7 pb-6 sm:pb-8 acrylic-scroll">
           {/* Desktop Close Button */}
           <button
             type="button"
@@ -349,7 +349,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {/* PILLAR DETAIL — strictly scoped to the selected service ONLY */}
           {topic.kind === 'pillar' && (
             <div className="space-y-6">
-              <div className="pr-10">
+              <div className="md:pr-10">
                 <h3 className="text-[12px] font-semibold text-ink-600 mb-4">
                   What {activePillar.shortTitle} covers
                 </h3>
@@ -370,14 +370,14 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                 </div>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
                 <p className="text-[12.5px] text-ink-600">
                   Vendor-neutral design tailored to your goals and budget.
                 </p>
                 <button
                   type="button"
                   onClick={() => onSwitchTopic({ kind: 'contact', topic: activePillar.title })}
-                  className="h-10 px-5 inline-flex items-center gap-2 bg-brand-600 text-white text-[13.5px] font-semibold rounded-[8px] hover:bg-brand-700 transition-colors cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto h-10 px-5 inline-flex items-center justify-center gap-2 bg-brand-600 text-white text-[13.5px] font-semibold rounded-[8px] hover:bg-brand-700 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>Enquire about {activePillar.shortTitle}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -389,7 +389,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {/* ABOUT DETAIL */}
           {topic.kind === 'about' && (
             <div className="space-y-8">
-              <div className="pr-10 space-y-3.5 text-[14.5px] leading-[1.68] text-ink-800">
+              <div className="md:pr-10 space-y-3.5 text-[14.5px] leading-[1.68] text-ink-800">
                 <p>
                   Modern technology works best when every piece speaks to the rest. Rather than
                   treating networks, apps, data and security as separate projects, RACKROOT designs
@@ -461,7 +461,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {/* INDUSTRIES DETAIL */}
           {topic.kind === 'industries' && (
             <div className="space-y-8">
-              <div className="pr-10">
+              <div className="md:pr-10">
                 <div className="text-[12px] font-semibold text-ink-600 mb-4">
                   {industryFilter === 'All' ? 'All sectors' : industryFilter} · {filteredIndustries.length}
                 </div>
@@ -500,7 +500,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {/* DELIVERY PROCESS DETAIL */}
           {topic.kind === 'delivery' && (
             <div className="space-y-8">
-              <div className="pr-10 pb-6 border-b border-ink-900/12">
+              <div className="md:pr-10 pb-6 border-b border-ink-900/12">
                 <div className="font-mono text-[32px] font-medium text-brand-600 tabular-nums leading-none">
                   {activeStage.step}
                 </div>
@@ -528,7 +528,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                       key={s.step}
                       type="button"
                       onClick={() => setStageIndex(idx)}
-                      className={`w-full text-left py-3 px-2 -mx-2 rounded-[6px] grid grid-cols-[36px_140px_1fr] gap-3 items-baseline transition-colors cursor-pointer ${
+                      className={`w-full text-left py-3 px-2 -mx-2 rounded-[6px] grid grid-cols-[32px_1fr] sm:grid-cols-[36px_150px_1fr] gap-x-3 gap-y-0.5 items-baseline transition-colors cursor-pointer ${
                         idx === stageIndex ? 'bg-brand-600/10' : 'hover:bg-white/60'
                       }`}
                     >
@@ -549,7 +549,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {/* GOVERNANCE & STANDARDS DETAIL */}
           {topic.kind === 'governance' && (
             <div className="space-y-8">
-              <div className="pr-10">
+              <div className="md:pr-10">
                 <h3 className="text-[12px] font-semibold text-ink-600 mb-4">Quality principles</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
                   {QUALITY_PRINCIPLES.map((q) => (
@@ -592,7 +592,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {topic.kind === 'strategy' && (
             <div className="space-y-6">
               {strategyTab === 'growth' && (
-                <div className="pr-10 space-y-5">
+                <div className="md:pr-10 space-y-5">
                   <p className="text-[14.5px] leading-[1.62] text-ink-800">
                     Growth is capability-led—prioritising service quality, local understanding and
                     long-term client support before rapid expansion.
@@ -626,7 +626,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
               )}
 
               {strategyTab === 'innovation' && (
-                <div className="pr-10 space-y-5">
+                <div className="md:pr-10 space-y-5">
                   <p className="text-[14.5px] leading-[1.62] text-ink-800">
                     Beyond service delivery, we explore practical tools and connected systems shaped
                     by real challenges across African and global markets.
@@ -647,7 +647,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
               )}
 
               {strategyTab === 'partnerships' && (
-                <div className="pr-10 space-y-6">
+                <div className="md:pr-10 space-y-6">
                   <p className="text-[14.5px] leading-[1.62] text-ink-800">
                     Strong partnerships combine complementary strengths under clear standards,
                     shared accountability and respect for client interests.
@@ -662,7 +662,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
           {/* CONTACT & ENQUIRY */}
           {topic.kind === 'contact' && (
-            <div className="pr-8">
+            <div className="md:pr-8">
               {submitted ? (
                 <div className="py-10 space-y-5 max-w-[460px]">
                   <div className="inline-flex items-center gap-2.5 text-success-600">
@@ -705,7 +705,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                             key={item}
                             type="button"
                             onClick={() => setContactTopic(item)}
-                            className={`h-9 px-2.5 text-[12.5px] font-medium rounded-[6px] transition-colors cursor-pointer truncate ${
+                            className={`min-h-9 px-2.5 py-1.5 text-[12px] sm:text-[12.5px] font-medium leading-tight rounded-[6px] transition-colors cursor-pointer text-center ${
                               active
                                 ? 'bg-brand-600 text-white'
                                 : 'bg-white/60 text-ink-700 border border-ink-900/10 hover:bg-white hover:text-ink-950'
@@ -732,7 +732,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                           if (errors.name) setErrors((p) => ({ ...p, name: '' }));
                         }}
                         placeholder="Your name"
-                        className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
+                        className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[16px] sm:text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
                       />
                       {errors.name && (
                         <span className="mt-1 block text-[12px] text-danger-600">{errors.name}</span>
@@ -749,7 +749,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                         value={organisation}
                         onChange={(e) => setOrganisation(e.target.value)}
                         placeholder="Company or institution"
-                        className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
+                        className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[16px] sm:text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
                       />
                     </label>
                   </div>
@@ -767,7 +767,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                         if (errors.email) setErrors((p) => ({ ...p, email: '' }));
                       }}
                       placeholder="name@organisation.com"
-                      className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
+                      className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[16px] sm:text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
                     />
                     {errors.email && (
                       <span className="mt-1 block text-[12px] text-danger-600">{errors.email}</span>
@@ -787,7 +787,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                         if (errors.message) setErrors((p) => ({ ...p, message: '' }));
                       }}
                       placeholder="Briefly describe your goals, timeline or partnership idea..."
-                      className="w-full px-3.5 py-2.5 bg-white/55 border border-ink-900/12 rounded-[8px] text-[13.5px] leading-[1.55] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:bg-white focus:border-brand-600 transition-colors resize-none"
+                      className="w-full px-3.5 py-2.5 bg-white/55 border border-ink-900/12 rounded-[8px] text-[16px] sm:text-[13.5px] leading-[1.55] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:bg-white focus:border-brand-600 transition-colors resize-none"
                     />
                     {errors.message && (
                       <span className="mt-1 block text-[12px] text-danger-600">
@@ -796,15 +796,15 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                     )}
                   </label>
 
-                  <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
+                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                     <button
                       type="submit"
-                      className="h-10 px-6 inline-flex items-center gap-2 bg-brand-600 text-white text-[13.5px] font-semibold rounded-[8px] hover:bg-brand-700 transition-colors cursor-pointer"
+                      className="w-full sm:w-auto h-10 px-6 inline-flex items-center justify-center gap-2 bg-brand-600 text-white text-[13.5px] font-semibold rounded-[8px] hover:bg-brand-700 transition-colors cursor-pointer"
                     >
                       <span>Send message</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
-                    <span className="text-[12.5px] text-ink-600">
+                    <span className="text-[12.5px] text-ink-600 text-center sm:text-left">
                       Kept strictly confidential.
                     </span>
                   </div>

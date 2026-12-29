@@ -123,10 +123,10 @@ export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }:
         <section
           role="dialog"
           aria-label="RACKROOT Assistant"
-          className="w-[calc(100vw-2rem)] sm:w-[384px] h-[496px] max-h-[calc(100vh-10rem)] rounded-[14px] fluent-acrylic-strong flex flex-col overflow-hidden hero-card-enter"
+          className="w-[calc(100vw-1.75rem)] sm:w-[384px] h-[min(496px,68dvh)] sm:h-[496px] max-h-[calc(100dvh-7.5rem)] sm:max-h-[calc(100dvh-10rem)] rounded-[14px] fluent-acrylic-strong flex flex-col overflow-hidden hero-card-enter"
         >
           {/* Cobalt Brand Header — smooth, zero grids */}
-          <div className="px-5 py-4 bg-brand-600 text-white flex items-center justify-between gap-3 shrink-0">
+          <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-brand-600 text-white flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-8 h-8 rounded-[8px] bg-white flex items-center justify-center shrink-0">
                 <BrandMark size={20} />
@@ -164,7 +164,7 @@ export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }:
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4 acrylic-scroll">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-5 py-4 sm:py-5 space-y-4 acrylic-scroll">
             {messages.length === 0 ? (
               <div className="space-y-5">
                 <p className="text-[14px] leading-[1.6] text-ink-900">
@@ -249,7 +249,7 @@ export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }:
               placeholder="Ask about our solutions..."
               maxLength={600}
               disabled={loading}
-              className="flex-1 h-9 px-1 text-[13.5px] text-ink-950 bg-transparent border-0 border-b border-ink-900/20 placeholder:text-ink-500 focus:outline-none focus:border-brand-600 disabled:opacity-60 transition-colors"
+              className="flex-1 h-9 px-1 text-[16px] sm:text-[13.5px] text-ink-950 bg-transparent border-0 border-b border-ink-900/20 placeholder:text-ink-500 focus:outline-none focus:border-brand-600 disabled:opacity-60 transition-colors"
             />
             <button
               type="submit"
@@ -269,7 +269,7 @@ export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }:
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? 'Close RACKROOT Assistant' : 'Open RACKROOT Assistant'}
-        className="w-[164px] h-11 px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+        className="w-[156px] sm:w-[164px] h-10 sm:h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
       >
         {open ? (
           <>

@@ -138,7 +138,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
     >
       {/* Full-bleed edge-to-edge hero banner */}
       <div className="relative w-full overflow-hidden bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900">
-        <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[520px] xl:h-[560px]">
+        <div className="relative w-full h-[220px] sm:h-[360px] lg:h-[520px] xl:h-[560px]">
           {slides.map((slide, idx) =>
             failedImages[slide.id] ? (
               <div
@@ -161,7 +161,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
                     [slide.id]: true,
                   }))
                 }
-                className={`absolute inset-0 w-full h-full object-cover object-right transition-opacity duration-500 ${
+                className={`absolute inset-0 w-full h-full object-cover object-center sm:object-right transition-opacity duration-500 ${
                   idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
               />
@@ -209,15 +209,15 @@ export function Hero({ onOpenDrawer }: HeroProps) {
       </div>
 
       {/* Mobile / Tablet stacked text card below image */}
-      <div className="lg:hidden bg-white px-6 py-7 border-b border-ink-100">
+      <div className="lg:hidden bg-white px-5 sm:px-8 py-6 sm:py-7 border-b border-ink-100">
         <div key={current.id} className="hero-card-enter">
-          <h1 className="font-display text-[28px] sm:text-[32px] font-semibold leading-[1.18] tracking-[-0.02em] text-ink-950">
+          <h1 className="font-display text-[25px] sm:text-[32px] font-semibold leading-[1.18] tracking-[-0.02em] text-ink-950">
             {current.title}
           </h1>
-          <p className="mt-2.5 text-[15px] leading-[1.55] text-ink-700 max-w-[55ch]">
+          <p className="mt-2.5 text-[14px] sm:text-[15px] leading-[1.58] text-ink-700 max-w-[55ch]">
             {current.description}
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <button
               type="button"
               onClick={current.primaryAction}
@@ -238,11 +238,11 @@ export function Hero({ onOpenDrawer }: HeroProps) {
       </div>
 
       {/* Centered carousel controls bar */}
-      <div className="flex items-center justify-center gap-3 sm:gap-4 py-4 px-4 bg-white">
+      <div className="flex items-center justify-center gap-1.5 sm:gap-4 py-3.5 sm:py-4 px-3 sm:px-4 bg-white">
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          className="w-9 h-9 flex items-center justify-center rounded-full text-ink-900 hover:bg-ink-75 transition-colors cursor-pointer"
+          className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full text-ink-900 hover:bg-ink-75 transition-colors cursor-pointer shrink-0"
           aria-label={paused ? 'Play hero slideshow' : 'Pause hero slideshow'}
         >
           {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
@@ -251,13 +251,13 @@ export function Hero({ onOpenDrawer }: HeroProps) {
         <button
           type="button"
           onClick={goPrev}
-          className="w-9 h-9 flex items-center justify-center rounded-full text-ink-900 hover:bg-ink-75 transition-colors cursor-pointer"
+          className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full text-ink-900 hover:bg-ink-75 transition-colors cursor-pointer shrink-0"
           aria-label="Previous slide"
         >
-          <ChevronLeft className="w-5 h-5" />
+          <ChevronLeft className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
         </button>
 
-        <div className="flex items-center gap-2.5 sm:gap-3" role="tablist" aria-label="Choose slide">
+        <div className="flex items-center gap-2 sm:gap-3" role="tablist" aria-label="Choose slide">
           {slides.map((s, idx) => (
             <button
               key={s.id}
@@ -266,7 +266,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
               aria-selected={idx === activeIndex}
               aria-label={`Slide ${idx + 1} of ${slides.length}: ${s.title}`}
               onClick={() => setActiveIndex(idx)}
-              className={`w-2.5 h-2.5 rounded-full border border-ink-900 transition-colors cursor-pointer ${
+              className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full border border-ink-900 transition-colors cursor-pointer ${
                 idx === activeIndex ? 'bg-ink-900' : 'bg-transparent hover:bg-ink-300'
               }`}
             />
@@ -276,15 +276,15 @@ export function Hero({ onOpenDrawer }: HeroProps) {
         <button
           type="button"
           onClick={goNext}
-          className="w-9 h-9 flex items-center justify-center rounded-full text-ink-900 hover:bg-ink-75 transition-colors cursor-pointer"
+          className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full text-ink-900 hover:bg-ink-75 transition-colors cursor-pointer shrink-0"
           aria-label="Next slide"
         >
-          <ChevronRight className="w-5 h-5" />
+          <ChevronRight className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
         </button>
 
         <span
           aria-live="polite"
-          className="ml-1 text-[12px] font-mono text-ink-500 tabular-nums select-none"
+          className="ml-0.5 sm:ml-1 text-[11.5px] sm:text-[12px] font-mono text-ink-500 tabular-nums select-none whitespace-nowrap"
         >
           {currentNum} / {totalNum}
         </span>

@@ -26,7 +26,7 @@ export function WhatsAppButton({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="WhatsApp us"
-      className="pointer-events-auto w-[164px] h-11 px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+      className="pointer-events-auto w-[156px] sm:w-[164px] h-10 sm:h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
     >
       <WhatsAppIcon className="w-[17px] h-[17px] text-[#157347] shrink-0" />
       <span className="text-[13.5px] font-semibold">WhatsApp us</span>
@@ -99,7 +99,7 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="whatsapp-modal-heading"
@@ -110,22 +110,32 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[780px] max-h-[90vh] rounded-[14px] overflow-y-auto md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong hero-card-enter acrylic-scroll">
+      <div className="relative z-10 w-full max-w-[780px] max-h-[92dvh] md:max-h-[90vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong hero-card-enter acrylic-scroll">
         {/* Left RACKROOT Cobalt Dispatch Column — smooth, zero grids */}
-        <div className="shrink-0 w-full md:w-[290px] md:max-h-[90vh] md:overflow-y-auto bg-brand-600 text-white p-6 sm:p-7 flex flex-col justify-between gap-6 acrylic-scroll">
+        <div className="shrink-0 w-full md:w-[290px] md:max-h-[90vh] md:overflow-y-auto bg-brand-600 text-white p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 acrylic-scroll">
           <div>
-            <div className="inline-flex items-center gap-2 text-teal-100 text-[12px] font-semibold">
-              <WhatsAppIcon className="w-4 h-4 shrink-0" />
-              <span>WhatsApp · +254 711 210 541</span>
+            <div className="flex items-start justify-between gap-3">
+              <div className="inline-flex items-center gap-2 text-teal-100 text-[12px] font-semibold">
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>WhatsApp · +254 711 210 541</span>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                className="md:hidden w-8 h-8 -mt-1 -mr-1 flex items-center justify-center rounded-full text-white/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer shrink-0"
+                aria-label="Close WhatsApp dialog"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
             <h2
               id="whatsapp-modal-heading"
-              className="mt-3 font-display text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-white"
+              className="mt-2.5 sm:mt-3 font-display text-[21px] sm:text-[24px] font-semibold leading-[1.18] tracking-[-0.02em] text-white"
             >
               Message our team directly
             </h2>
-            <p className="mt-2.5 text-[13px] leading-[1.55] text-white/85">
-              Shape your note on the right—we open WhatsApp with everything filled in for you.
+            <p className="mt-2 text-[13px] leading-[1.55] text-white/85">
+              Shape your note below—we open WhatsApp with everything filled in for you.
             </p>
           </div>
 
@@ -158,9 +168,9 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
         </div>
 
         {/* Right Frosted-Glass Composer Column */}
-        <div className="flex-1 min-w-0 min-h-0 md:max-h-[90vh] md:overflow-y-auto p-6 sm:p-8 flex flex-col justify-between gap-6 acrylic-scroll">
-          <div className="space-y-5">
-            <div className="flex items-center justify-between gap-4">
+        <div className="flex-1 min-w-0 min-h-0 md:max-h-[90vh] md:overflow-y-auto p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 acrylic-scroll">
+          <div className="space-y-4 sm:space-y-5">
+            <div className="hidden md:flex items-center justify-between gap-4">
               <span className="text-[12.5px] font-semibold text-ink-700">Choose a topic</span>
               <button
                 type="button"
@@ -170,6 +180,9 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
               >
                 <X className="w-4 h-4" />
               </button>
+            </div>
+            <div className="md:hidden text-[12px] font-semibold text-ink-600">
+              Choose a topic
             </div>
 
             {/* Interactive Topic Selector Grid (replaces generic select box) */}
@@ -181,7 +194,7 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
                     key={item}
                     type="button"
                     onClick={() => setTopic(item)}
-                    className={`h-9 px-2.5 text-[12.5px] font-medium rounded-[6px] transition-colors cursor-pointer truncate ${
+                    className={`min-h-9 px-2.5 py-1.5 text-[12px] sm:text-[12.5px] font-medium leading-tight rounded-[6px] transition-colors cursor-pointer text-center ${
                       active
                         ? 'bg-brand-600 text-white'
                         : 'bg-white/60 text-ink-700 border border-ink-900/10 hover:bg-white hover:text-ink-950'
@@ -204,7 +217,7 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Optional"
-                  className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
+                  className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[16px] sm:text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
                 />
               </label>
 
@@ -217,7 +230,7 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
                   value={organisation}
                   onChange={(e) => setOrganisation(e.target.value)}
                   placeholder="Optional"
-                  className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
+                  className="w-full h-10 px-0 bg-transparent border-0 border-b border-ink-900/20 text-[16px] sm:text-[14px] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:border-brand-600 transition-colors"
                 />
               </label>
             </div>
@@ -232,16 +245,16 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
                 rows={3}
                 maxLength={600}
                 placeholder="Write a brief summary of your project or question..."
-                className="w-full px-3.5 py-2.5 bg-white/55 border border-ink-900/12 rounded-[8px] text-[13.5px] leading-[1.55] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:bg-white focus:border-brand-600 transition-colors resize-none"
+                className="w-full px-3.5 py-2.5 bg-white/55 border border-ink-900/12 rounded-[8px] text-[16px] sm:text-[13.5px] leading-[1.55] text-ink-950 placeholder:text-ink-400 focus:outline-none focus:bg-white focus:border-brand-600 transition-colors resize-none"
               />
             </label>
           </div>
 
-          <div className="flex items-center justify-between gap-4 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="text-[13px] font-medium text-ink-600 hover:text-ink-950 transition-colors cursor-pointer"
+              className="py-1 text-[13px] font-medium text-ink-600 hover:text-ink-950 transition-colors cursor-pointer text-center sm:text-left"
             >
               Cancel
             </button>
@@ -250,7 +263,7 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => onClose()}
-              className="h-10 px-5 inline-flex items-center gap-2 bg-[#157347] text-white text-[13.5px] font-semibold rounded-[8px] hover:bg-[#115C39] active:bg-[#0D482D] transition-colors whitespace-nowrap"
+              className="w-full sm:w-auto h-10 px-5 inline-flex items-center justify-center gap-2 bg-[#157347] text-white text-[13.5px] font-semibold rounded-[8px] hover:bg-[#115C39] active:bg-[#0D482D] transition-colors whitespace-nowrap"
             >
               <WhatsAppIcon className="w-4 h-4 shrink-0" />
               <span>Open in WhatsApp</span>

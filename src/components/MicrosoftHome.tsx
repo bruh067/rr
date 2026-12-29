@@ -120,9 +120,9 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
   return (
     <div className="bg-white">
       {/* 1. First 4-Column Card Grid — Service Pillars */}
-      <section aria-label="Core service pillars" className="pt-10 lg:pt-14 pb-16 lg:pb-20">
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+      <section aria-label="Core service pillars" className="pt-8 lg:pt-14 pb-12 lg:pb-20">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
             {SERVICE_PILLARS.map((pillar) => {
               const meta = PILLAR_CARD_COPY[pillar.id];
               return (
@@ -138,14 +138,14 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
                   >
                     <CardArtwork kind={pillar.id} />
                   </button>
-                  <div className="p-6 flex flex-col flex-1">
-                    <h2 className="font-display text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] text-ink-950">
+                  <div className="p-5 sm:p-6 flex flex-col flex-1">
+                    <h2 className="font-display text-[20px] sm:text-[22px] font-semibold leading-[1.25] tracking-[-0.015em] text-ink-950">
                       {meta.headline}
                     </h2>
-                    <p className="mt-3 text-[14.5px] leading-[1.55] text-ink-700 flex-1">
+                    <p className="mt-2.5 sm:mt-3 text-[14px] sm:text-[14.5px] leading-[1.55] text-ink-700 flex-1">
                       {meta.copy}
                     </p>
-                    <div className="mt-6 pt-1">
+                    <div className="mt-5 sm:mt-6 pt-1">
                       <button
                         type="button"
                         onClick={() => onOpenDrawer({ kind: 'pillar', pillarId: pillar.id })}
@@ -163,16 +163,16 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
       </section>
 
       {/* 3. Mid-Page Full-Width Highlight Banner — "Built around one connected system" */}
-      <section aria-label="About RACKROOT highlight" className="pb-16 lg:pb-20">
+      <section aria-label="About RACKROOT highlight" className="pb-12 lg:pb-20">
         <div className="max-w-[1600px] mx-auto px-0 sm:px-8 lg:px-14">
           <div className="relative w-full overflow-hidden bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900">
-            <div className="relative w-full h-[240px] sm:h-[320px] lg:h-[460px]">
+            <div className="relative w-full h-[210px] sm:h-[320px] lg:h-[460px]">
               <img
                 src="/src/assets/images/spotlight_connected_system_1798535523802.jpg"
                 alt="Software architects collaborating over system diagrams inside a modern blue-hour glass enterprise studio"
                 referrerPolicy="no-referrer"
                 loading="lazy"
-                className="w-full h-full object-cover object-right"
+                className="w-full h-full object-cover object-center sm:object-right"
               />
               <div
                 className="absolute inset-0 bg-gradient-to-r from-ink-950/55 via-ink-950/15 to-transparent pointer-events-none"
@@ -210,33 +210,43 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
             </div>
           </div>
 
-          <div className="lg:hidden bg-white px-6 py-7 border-b border-ink-100">
-            <h2 className="font-display text-[26px] font-semibold leading-[1.2] text-ink-950">
+          <div className="lg:hidden bg-white px-5 sm:px-0 py-6 sm:py-7 border-b border-ink-100">
+            <h2 className="font-display text-[24px] sm:text-[26px] font-semibold leading-[1.2] text-ink-950">
               Built around one connected system
             </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.6] text-ink-700">
+            <p className="mt-2.5 text-[14px] sm:text-[15px] leading-[1.6] text-ink-700">
               Infrastructure, applications, data, devices and people cannot be treated as isolated
               concerns. RACKROOT unites them under a single accountable partner.
             </p>
-            <button
-              type="button"
-              onClick={() => onOpenDrawer({ kind: 'about' })}
-              className="mt-5 h-10 px-5 bg-brand-600 text-white text-[14px] font-semibold rounded-[2px] hover:bg-brand-700 transition-colors cursor-pointer"
-            >
-              About RACKROOT
-            </button>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <button
+                type="button"
+                onClick={() => onOpenDrawer({ kind: 'about' })}
+                className="h-10 px-5 bg-brand-600 text-white text-[14px] font-semibold rounded-[2px] hover:bg-brand-700 transition-colors cursor-pointer"
+              >
+                About RACKROOT
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenDrawer({ kind: 'governance' })}
+                className="inline-flex items-center gap-1 text-[14px] font-semibold text-brand-600 hover:underline underline-offset-4 cursor-pointer"
+              >
+                <span>Our standards</span>
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 4. "For organisations" Heading + Second 4-Column Card Grid */}
-      <section aria-label="For organisations" className="pb-16 lg:pb-20">
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14">
-          <h2 className="font-display text-[28px] lg:text-[32px] font-semibold tracking-[-0.02em] text-ink-950 mb-6">
+      <section aria-label="For organisations" className="pb-12 lg:pb-20">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14">
+          <h2 className="font-display text-[25px] sm:text-[28px] lg:text-[32px] font-semibold tracking-[-0.02em] text-ink-950 mb-5 sm:mb-6">
             For organisations
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
             {ORG_CARDS.map((card) => (
               <article
                 key={card.kind}
@@ -250,14 +260,14 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
                 >
                   <CardArtwork kind={card.kind} />
                 </button>
-                <div className="p-6 flex flex-col flex-1">
-                  <h3 className="font-display text-[21px] font-semibold leading-[1.25] tracking-[-0.015em] text-ink-950">
+                <div className="p-5 sm:p-6 flex flex-col flex-1">
+                  <h3 className="font-display text-[19px] sm:text-[21px] font-semibold leading-[1.25] tracking-[-0.015em] text-ink-950">
                     {card.title}
                   </h3>
-                  <p className="mt-3 text-[14.5px] leading-[1.55] text-ink-700 flex-1">
+                  <p className="mt-2.5 sm:mt-3 text-[14px] sm:text-[14.5px] leading-[1.55] text-ink-700 flex-1">
                     {card.copy}
                   </p>
-                  <div className="mt-6 pt-1">
+                  <div className="mt-5 sm:mt-6 pt-1">
                     <button
                       type="button"
                       onClick={() => onOpenDrawer(card.topic)}
@@ -274,10 +284,10 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
       </section>
 
       {/* 5. Bottom Secondary Full-Width Spotlight Carousel — Strategy & Innovation */}
-      <section aria-label="Growth strategy and innovation" className="pb-12">
+      <section aria-label="Growth strategy and innovation" className="pb-10 sm:pb-12">
         <div className="max-w-[1600px] mx-auto px-0 sm:px-8 lg:px-14">
           <div className="relative w-full overflow-hidden bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900">
-            <div className="relative w-full h-[240px] sm:h-[320px] lg:h-[440px]">
+            <div className="relative w-full h-[210px] sm:h-[320px] lg:h-[440px]">
               {strategySlides.map((slide, idx) => (
                 <img
                   key={slide.id}
@@ -285,7 +295,7 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
                   alt={slide.imageAlt}
                   referrerPolicy="no-referrer"
                   loading="lazy"
-                  className={`absolute inset-0 w-full h-full object-cover object-right transition-opacity duration-500 ${
+                  className={`absolute inset-0 w-full h-full object-cover object-center sm:object-right transition-opacity duration-500 ${
                     idx === strategySlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
                   }`}
                 />
@@ -315,11 +325,11 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
             </div>
           </div>
 
-          <div className="lg:hidden bg-white px-6 py-7 border-b border-ink-100">
-            <h2 className="font-display text-[25px] font-semibold leading-[1.2] text-ink-950">
+          <div className="lg:hidden bg-white px-5 sm:px-0 py-6 sm:py-7 border-b border-ink-100">
+            <h2 className="font-display text-[23px] sm:text-[25px] font-semibold leading-[1.2] text-ink-950">
               {activeStrategy.title}
             </h2>
-            <p className="mt-2.5 text-[15px] leading-[1.6] text-ink-700">
+            <p className="mt-2.5 text-[14px] sm:text-[15px] leading-[1.6] text-ink-700">
               {activeStrategy.body}
             </p>
             <button
@@ -378,10 +388,10 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
       </section>
 
       {/* 6. Quiet Explore Strip + Right-Aligned "Back to top" button (exact Microsoft bottom chrome) */}
-      <section aria-label="Connect and quick actions" className="pb-12 pt-4">
-        <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="flex flex-wrap items-center gap-5 text-[14px] text-ink-900">
-            <span className="font-medium">Explore RACKROOT</span>
+      <section aria-label="Connect and quick actions" className="pb-10 sm:pb-12 pt-3 sm:pt-4">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[13.5px] sm:text-[14px] text-ink-900">
+            <span className="font-medium w-full sm:w-auto">Explore RACKROOT</span>
             <button
               type="button"
               onClick={() => onOpenDrawer({ kind: 'pillar', pillarId: 'infrastructure' })}
@@ -411,7 +421,7 @@ export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 h-10 px-4 bg-ink-100 hover:bg-ink-150 text-ink-900 text-[13.5px] font-semibold rounded-[2px] transition-colors cursor-pointer shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-10 px-4 bg-ink-100 hover:bg-ink-150 text-ink-900 text-[13.5px] font-semibold rounded-[2px] transition-colors cursor-pointer shrink-0"
           >
             <ArrowUp className="w-4 h-4" aria-hidden="true" />
             <span>Back to top</span>
