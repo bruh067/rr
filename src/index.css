@@ -124,3 +124,19 @@
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes hero-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-card-enter {
+  animation: hero-card-enter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
