@@ -144,7 +144,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
               <div
                 key={slide.id}
                 aria-hidden={idx !== activeIndex}
-                className={`absolute inset-0 bg-gradient-to-br from-ink-950 via-brand-900 to-teal-700/40 enterprise-grid-dark transition-opacity duration-500 ${
+                className={`absolute inset-0 bg-gradient-to-br from-brand-700 via-brand-600 to-teal-600 transition-opacity duration-500 ${
                   idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
               />

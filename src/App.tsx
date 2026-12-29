@@ -6,6 +6,7 @@ import { DetailDrawer } from './components/DetailDrawer';
 import { Footer } from './components/Footer';
 import { ChatWidget } from './components/ChatWidget';
 import { CookieBanner, CookiePreferencesModal } from './components/CookieConsent';
+import { WhatsAppButton, WhatsAppRequestModal } from './components/WhatsAppWidget';
 import {
   applyCookieCollection,
   loadCookieConsent,
@@ -18,6 +19,8 @@ export default function App() {
   const [cookiePrefs, setCookiePrefs] = useState<CookiePreferences | null>(null);
   const [showCookieBanner, setShowCookieBanner] = useState(false);
   const [showCookieModal, setShowCookieModal] = useState(false);
+  const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
 
   // Resolve dynamic canonical & OpenGraph URLs for SPA SEO
   useEffect(() => {
@@ -93,9 +96,15 @@ export default function App() {
         onSave={handleSaveCookies}
       />
 
-      {/* Bottom-right floating stack: Chatbot button right above the Cookie permission popup */}
+      <WhatsAppRequestModal
+        open={showWhatsAppModal}
+        onClose={() => setShowWhatsAppModal(false)}
+      />
+
+      {/* Bottom-right floating stack: WhatsApp above Chatbot button above Cookie popup */}
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3 pointer-events-none">
-        <ChatWidget onOpenDrawer={handleOpenDrawer} />
+        {!chatOpen && <WhatsAppButton onClick={() => setShowWhatsAppModal(true)} />}
+        <ChatWidget onOpenDrawer={handleOpenDrawer} open={chatOpen} onOpenChange={setChatOpen} />
         <CookieBanner
           visible={showCookieBanner}
           onAcceptAll={() => handleSaveCookies({ analytics: true, preferences: true })}

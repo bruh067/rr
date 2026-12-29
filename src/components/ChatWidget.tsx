@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Loader2, MessageSquare, RotateCcw, Send, X } from 'lucide-react';
+import { ArrowUpRight, Loader2, MessageSquare, RotateCcw, Send, X } from 'lucide-react';
 import { BrandMark } from '../design-system/components';
 import type { DrawerTopic } from './Navbar';
 
@@ -11,6 +11,8 @@ interface ChatMessage {
 
 interface ChatWidgetProps {
   onOpenDrawer: (topic: DrawerTopic) => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 const SUGGESTED_PROMPTS = [
@@ -20,8 +22,18 @@ const SUGGESTED_PROMPTS = [
   'Which industries do you support?',
 ];
 
-export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
-  const [open, setOpen] = useState(false);
+export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }: ChatWidgetProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === 'function' ? next(open) : next;
+    if (onOpenChange) {
+      onOpenChange(resolved);
+    } else {
+      setInternalOpen(resolved);
+    }
+  };
+
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -111,18 +123,19 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
         <section
           role="dialog"
           aria-label="RACKROOT Assistant"
-          className="w-[calc(100vw-2rem)] sm:w-[376px] h-[476px] max-h-[calc(100vh-11rem)] rounded-[12px] fluent-acrylic flex flex-col overflow-hidden hero-card-enter"
+          className="w-[calc(100vw-2rem)] sm:w-[384px] h-[496px] max-h-[calc(100vh-10rem)] rounded-[14px] fluent-acrylic-strong flex flex-col overflow-hidden hero-card-enter"
         >
-          {/* Header */}
-          <div className="h-[2px] w-full rackroot-brand-rule shrink-0 opacity-90" aria-hidden="true" />
-          <div className="px-4 py-3.5 border-b border-ink-900/10 flex items-center justify-between gap-3 bg-white/45 shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <BrandMark size={24} />
+          {/* Cobalt Brand Header — smooth, zero grids */}
+          <div className="px-5 py-4 bg-brand-600 text-white flex items-center justify-between gap-3 shrink-0">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-[8px] bg-white flex items-center justify-center shrink-0">
+                <BrandMark size={20} />
+              </div>
               <div className="min-w-0">
-                <h2 className="font-display text-[14px] font-semibold text-ink-950 truncate">
+                <h2 className="font-display text-[14.5px] font-semibold text-white truncate">
                   RACKROOT Assistant
                 </h2>
-                <p className="text-[11.5px] text-ink-700 truncate">
+                <p className="text-[11.5px] text-white/80 truncate">
                   Solutions, delivery &amp; enquiries
                 </p>
               </div>
@@ -132,7 +145,7 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="w-8 h-8 flex items-center justify-center rounded-[6px] text-ink-700 hover:bg-white/65 hover:text-ink-950 transition-colors cursor-pointer"
+                  className="w-8 h-8 flex items-center justify-center rounded-full text-white/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
                   aria-label="Start a new chat"
                   title="New chat"
                 >
@@ -142,7 +155,7 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="w-8 h-8 flex items-center justify-center rounded-[6px] text-ink-700 hover:bg-white/65 hover:text-ink-950 transition-colors cursor-pointer"
+                className="w-8 h-8 flex items-center justify-center rounded-full text-white/80 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
                 aria-label="Close chat"
               >
                 <X className="w-4 h-4" />
@@ -151,26 +164,28 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 acrylic-scroll">
+          <div className="flex-1 overflow-y-auto px-5 py-5 space-y-4 acrylic-scroll">
             {messages.length === 0 ? (
-              <div className="space-y-4">
-                <div className="p-3.5 bg-white/65 border border-white/75 rounded-[8px] fluent-shadow-xs">
-                  <p className="text-[13.5px] leading-[1.55] text-ink-900">
-                    Welcome to RACKROOT. Ask anything about our IT infrastructure, cloud,
-                    cybersecurity, IoT capabilities, or how we work together.
-                  </p>
-                </div>
-                <div className="space-y-1.5">
-                  <p className="text-[11.5px] font-semibold text-ink-700 px-0.5">Quick questions</p>
-                  <div className="flex flex-col gap-1.5">
+              <div className="space-y-5">
+                <p className="text-[14px] leading-[1.6] text-ink-900">
+                  Ask anything about our IT infrastructure, cloud engineering, cybersecurity, IoT
+                  systems, or how engagements run.
+                </p>
+                <div>
+                  <p className="text-[11.5px] font-mono text-ink-500 mb-2">Suggested prompts</p>
+                  <div className="divide-y divide-ink-900/10 border-t border-b border-ink-900/10">
                     {SUGGESTED_PROMPTS.map((prompt) => (
                       <button
                         key={prompt}
                         type="button"
                         onClick={() => void sendMessage(prompt)}
-                        className="text-left px-3.5 py-2.5 bg-white/60 border border-white/75 rounded-[8px] text-[13px] font-medium text-ink-900 hover:bg-white/90 hover:border-brand-400/60 hover:text-brand-700 transition-colors cursor-pointer fluent-shadow-xs"
+                        className="w-full py-3 flex items-center justify-between gap-3 text-left text-[13px] font-medium text-ink-900 hover:text-brand-700 transition-colors cursor-pointer group"
                       >
-                        {prompt}
+                        <span>{prompt}</span>
+                        <ArrowUpRight
+                          className="w-3.5 h-3.5 text-ink-400 group-hover:text-brand-600 shrink-0 transition-colors"
+                          aria-hidden="true"
+                        />
                       </button>
                     ))}
                   </div>
@@ -183,11 +198,11 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
                   className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] px-3.5 py-2.5 rounded-[10px] text-[13.5px] leading-[1.55] whitespace-pre-wrap ${
+                    className={
                       m.role === 'user'
-                        ? 'bg-brand-600/95 text-white border border-brand-500/40 fluent-shadow-xs'
-                        : 'bg-white/75 border border-white/80 text-ink-900 fluent-shadow-xs'
-                    }`}
+                        ? 'max-w-[84%] px-3.5 py-2.5 rounded-[10px] bg-brand-600 text-white text-[13.5px] leading-[1.55] whitespace-pre-wrap'
+                        : 'max-w-[92%] py-1 text-ink-900 text-[13.5px] leading-[1.6] whitespace-pre-wrap border-b border-ink-900/10 pb-3'
+                    }
                   >
                     {m.text}
                   </div>
@@ -196,16 +211,14 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
             )}
 
             {loading && (
-              <div className="flex justify-start">
-                <div className="inline-flex items-center gap-2 px-3.5 py-2.5 bg-white/75 border border-white/80 rounded-[10px] text-[13px] text-ink-700 fluent-shadow-xs">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-600" aria-hidden="true" />
-                  <span>Thinking…</span>
-                </div>
+              <div className="inline-flex items-center gap-2 text-[13px] text-ink-600 py-1">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-brand-600" aria-hidden="true" />
+                <span>Thinking…</span>
               </div>
             )}
 
             {error && (
-              <div className="p-3 bg-danger-50/90 border border-danger-600/25 rounded-[8px] text-[12.5px] text-danger-600 space-y-2">
+              <div className="p-3 bg-danger-50/90 border border-danger-600/20 rounded-[8px] text-[12.5px] text-danger-600 space-y-1.5">
                 <p>{error}</p>
                 <button
                   type="button"
@@ -226,7 +239,7 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
           {/* Input */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 border-t border-ink-900/10 bg-white/50 flex items-center gap-2 shrink-0"
+            className="px-4 py-3 border-t border-ink-900/10 bg-white/45 flex items-center gap-2.5 shrink-0"
           >
             <input
               ref={inputRef}
@@ -236,15 +249,15 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
               placeholder="Ask about our solutions..."
               maxLength={600}
               disabled={loading}
-              className="flex-1 h-9 px-3 text-[13.5px] text-ink-950 bg-white/75 border border-ink-900/12 rounded-[6px] placeholder:text-ink-500 focus:outline-none focus:bg-white focus:border-brand-600 disabled:opacity-60 transition-colors"
+              className="flex-1 h-9 px-1 text-[13.5px] text-ink-950 bg-transparent border-0 border-b border-ink-900/20 placeholder:text-ink-500 focus:outline-none focus:border-brand-600 disabled:opacity-60 transition-colors"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
               aria-label="Send message"
-              className="h-9 w-9 flex items-center justify-center bg-brand-600/95 text-white rounded-[6px] hover:bg-brand-700 disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
+              className="h-9 w-9 flex items-center justify-center bg-brand-600 text-white rounded-full hover:bg-brand-700 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
             >
-              <Send className="w-4 h-4" />
+              <Send className="w-3.5 h-3.5" />
             </button>
           </form>
         </section>
@@ -256,16 +269,16 @@ export function ChatWidget({ onOpenDrawer }: ChatWidgetProps) {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? 'Close RACKROOT Assistant' : 'Open RACKROOT Assistant'}
-        className="h-12 px-4.5 inline-flex items-center gap-2.5 text-white rounded-full fluent-acrylic-dark hover:bg-brand-700/85 active:bg-brand-800/90 transition-colors duration-150 cursor-pointer whitespace-nowrap"
+        className="w-[164px] h-11 px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
       >
         {open ? (
           <>
-            <X className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="text-[13.5px] font-semibold">Close</span>
+            <X className="w-[17px] h-[17px] text-brand-600 shrink-0" aria-hidden="true" />
+            <span className="text-[13.5px] font-semibold">Close chat</span>
           </>
         ) : (
           <>
-            <MessageSquare className="w-4 h-4 text-teal-300 shrink-0" aria-hidden="true" />
+            <MessageSquare className="w-[17px] h-[17px] text-brand-600 shrink-0" aria-hidden="true" />
             <span className="text-[13.5px] font-semibold">Chat with us</span>
           </>
         )}
