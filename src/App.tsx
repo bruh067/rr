@@ -1,98 +1,61 @@
 import { useState, useCallback } from 'react';
-import { Navbar, type AppView } from './components/Navbar';
+import { Navbar, type AppView, type DrawerTopic } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { AboutSection } from './components/AboutSection';
-import { SolutionsSection } from './components/SolutionsSection';
-import { IndustriesSection } from './components/IndustriesSection';
-import { DeliveryGovernanceSection } from './components/DeliveryGovernanceSection';
-import { StrategyCommitmentSection } from './components/StrategyCommitmentSection';
-import { ContactSection } from './components/ContactSection';
+import { MicrosoftHome } from './components/MicrosoftHome';
+import { DetailDrawer } from './components/DetailDrawer';
 import { Footer } from './components/Footer';
 import { DesignSystemView } from './components/DesignSystemView';
-import type { ServicePillar } from './data/rackroot';
 
 export default function App() {
   const [activeView, setActiveView] = useState<AppView>('corporate');
-  const [activePillarId, setActivePillarId] = useState<ServicePillar['id']>('infrastructure');
-  const [contactTopic, setContactTopic] = useState<string | undefined>(undefined);
+  const [drawerTopic, setDrawerTopic] = useState<DrawerTopic | null>(null);
 
-  const scrollToSection = useCallback((sectionId?: string) => {
-    if (!sectionId || sectionId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const handleNavigateView = useCallback((view: AppView) => {
+    setActiveView(view);
+    setDrawerTopic(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const handleNavigateView = useCallback(
-    (view: AppView, sectionId?: string) => {
-      if (view === 'design-system') {
-        setActiveView('design-system');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
+  const handleOpenDrawer = useCallback((topic: DrawerTopic) => {
+    setDrawerTopic(topic);
+  }, []);
 
-      if (activeView !== 'corporate') {
-        setActiveView('corporate');
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => scrollToSection(sectionId));
-        });
-      } else {
-        scrollToSection(sectionId);
-      }
-    },
-    [activeView, scrollToSection]
-  );
-
-  const handleSelectPillar = useCallback(
-    (pillarId: ServicePillar['id']) => {
-      setActivePillarId(pillarId);
-      handleNavigateView('corporate', 'solutions');
-    },
-    [handleNavigateView]
-  );
-
-  const handleRequestScope = useCallback(
-    (topic: string) => {
-      setContactTopic(topic);
-      handleNavigateView('corporate', 'contact');
-    },
-    [handleNavigateView]
-  );
+  const handleCloseDrawer = useCallback(() => {
+    setDrawerTopic(null);
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-ink-900">
-      <Navbar activeView={activeView} onNavigateView={handleNavigateView} />
+      <Navbar
+        activeView={activeView}
+        onNavigateView={handleNavigateView}
+        onOpenDrawer={handleOpenDrawer}
+      />
 
       <main className="flex-1">
         {activeView === 'design-system' ? (
-          <DesignSystemView onBackToSite={() => handleNavigateView('corporate', 'top')} />
+          <DesignSystemView onBackToSite={() => handleNavigateView('corporate')} />
         ) : (
           <>
-            <Hero
-              onSelectPillar={handleSelectPillar}
-              onStartConversation={() => handleNavigateView('corporate', 'contact')}
+            <Hero onOpenDrawer={handleOpenDrawer} />
+            <MicrosoftHome
+              onOpenDrawer={handleOpenDrawer}
+              onNavigateView={handleNavigateView}
             />
-            <AboutSection />
-            <SolutionsSection
-              activePillarId={activePillarId}
-              onChangePillar={setActivePillarId}
-              onRequestScope={handleRequestScope}
-            />
-            <IndustriesSection />
-            <DeliveryGovernanceSection />
-            <StrategyCommitmentSection
-              onStartPartnership={() => handleRequestScope('Strategic Partnership')}
-            />
-            <ContactSection preselectedTopic={contactTopic} />
           </>
         )}
       </main>
 
-      <Footer onNavigateView={handleNavigateView} />
+      <Footer
+        onNavigateView={handleNavigateView}
+        onOpenDrawer={handleOpenDrawer}
+      />
+
+      <DetailDrawer
+        topic={drawerTopic}
+        onClose={handleCloseDrawer}
+        onSwitchTopic={handleOpenDrawer}
+      />
     </div>
   );
 }

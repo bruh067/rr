@@ -1,169 +1,348 @@
-import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import { BrandMark, Container, FluentButton } from '../design-system/components';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { Menu, Search, X } from 'lucide-react';
+import { BrandMark } from '../design-system/components';
+import {
+  DELIVERY_STAGES,
+  INDUSTRIES,
+  INNOVATION_AREAS,
+  SERVICE_PILLARS,
+  type ServicePillar,
+} from '../data/rackroot';
 
 export type AppView = 'corporate' | 'design-system';
+export type DrawerTopic =
+  | { kind: 'pillar'; pillarId: ServicePillar['id'] }
+  | { kind: 'about' }
+  | { kind: 'industries' }
+  | { kind: 'delivery'; initialStage?: number }
+  | { kind: 'governance' }
+  | { kind: 'strategy'; tab?: 'growth' | 'innovation' | 'partnerships' }
+  | { kind: 'contact'; topic?: string };
 
 interface NavbarProps {
   activeView: AppView;
-  onNavigateView: (view: AppView, sectionId?: string) => void;
+  onNavigateView: (view: AppView) => void;
+  onOpenDrawer: (topic: DrawerTopic) => void;
 }
 
-const NAV_LINKS: { label: string; href: string; view: AppView; sectionId?: string }[] = [
-  { label: 'About', href: '#about', view: 'corporate', sectionId: 'about' },
-  { label: 'Solutions', href: '#solutions', view: 'corporate', sectionId: 'solutions' },
-  { label: 'Industries', href: '#industries', view: 'corporate', sectionId: 'industries' },
-  { label: 'Delivery', href: '#delivery', view: 'corporate', sectionId: 'delivery' },
-  { label: 'Design System', href: '#design-system', view: 'design-system' },
-];
+interface SearchResult {
+  title: string;
+  category: string;
+  description: string;
+  action: () => void;
+}
 
-export function Navbar({ activeView, onNavigateView }: NavbarProps) {
+export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    if (searchOpen) {
+      requestAnimationFrame(() => inputRef.current?.focus());
+    }
+  }, [searchOpen]);
 
-  const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    view: AppView,
-    sectionId?: string
-  ) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    onNavigateView(view, sectionId);
-  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && searchOpen) {
+        setSearchOpen(false);
+        setQuery('');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [searchOpen]);
+
+  const navItems: { label: string; active?: boolean; onClick: () => void }[] = [
+    {
+      label: 'Solutions',
+      onClick: () => onOpenDrawer({ kind: 'pillar', pillarId: 'infrastructure' }),
+    },
+    {
+      label: 'Industries',
+      onClick: () => onOpenDrawer({ kind: 'industries' }),
+    },
+    {
+      label: 'Delivery',
+      onClick: () => onOpenDrawer({ kind: 'delivery' }),
+    },
+    {
+      label: 'About',
+      onClick: () => onOpenDrawer({ kind: 'about' }),
+    },
+    {
+      label: 'Design System',
+      active: activeView === 'design-system',
+      onClick: () => onNavigateView('design-system'),
+    },
+  ];
+
+  const searchIndex = useMemo<SearchResult[]>(() => {
+    const items: SearchResult[] = [];
+    SERVICE_PILLARS.forEach((p) => {
+      items.push({
+        title: p.title,
+        category: 'Service Pillar',
+        description: p.summary,
+        action: () => onOpenDrawer({ kind: 'pillar', pillarId: p.id }),
+      });
+      p.capabilities.forEach((c) => {
+        items.push({
+          title: c.title,
+          category: p.shortTitle,
+          description: c.detail,
+          action: () => onOpenDrawer({ kind: 'pillar', pillarId: p.id }),
+        });
+      });
+    });
+    INDUSTRIES.forEach((ind) => {
+      items.push({
+        title: ind.name,
+        category: 'Industry Sector',
+        description: ind.focus,
+        action: () => onOpenDrawer({ kind: 'industries' }),
+      });
+    });
+    DELIVERY_STAGES.forEach((st, idx) => {
+      items.push({
+        title: `${st.step}. ${st.title}`,
+        category: 'Delivery Process',
+        description: st.summary,
+        action: () => onOpenDrawer({ kind: 'delivery', initialStage: idx }),
+      });
+    });
+    INNOVATION_AREAS.forEach((area) => {
+      items.push({
+        title: area.title,
+        category: 'Innovation & R&D',
+        description: area.detail,
+        action: () => onOpenDrawer({ kind: 'strategy', tab: 'innovation' }),
+      });
+    });
+    return items;
+  }, [onOpenDrawer]);
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return searchIndex.slice(0, 5);
+    return searchIndex
+      .filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q)
+      )
+      .slice(0, 6);
+  }, [query, searchIndex]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-200 ${
-        scrolled
-          ? 'bg-white/95 backdrop-blur-md border-b border-ink-150 fluent-shadow-xs'
-          : 'bg-white border-b border-ink-100'
-      }`}
-    >
-      {/* Signature 2px brand cobalt-to-cyan rail echoing the PDF cover header */}
-      <div className="h-[3px] w-full rackroot-brand-rule" aria-hidden="true" />
+    <header className="sticky top-0 z-50 w-full bg-white border-b border-ink-150">
+      <div className="h-[2px] w-full rackroot-brand-rule" aria-hidden="true" />
 
-      <Container>
-        <div className="flex items-center justify-between gap-8 h-16">
-          {/* Zone 1: Brand lockup — single line, clean mark + wordmark */}
-          <a
-            href="#top"
-            onClick={(e) => handleLinkClick(e, 'corporate', 'top')}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-offset-4"
-            aria-label="RACKROOT Home"
-          >
-            <BrandMark size={26} />
-            <span className="font-display text-[17px] font-bold tracking-[0.06em] text-ink-950">
-              RACKROOT
-            </span>
-          </a>
-
-          {/* Zone 2: 5 concise single-line navigation links */}
-          <nav
-            className="hidden lg:flex items-center gap-7"
-            aria-label="Primary navigation"
-          >
-            {NAV_LINKS.map((item) => {
-              const isActive =
-                item.view === 'design-system' && activeView === 'design-system';
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => handleLinkClick(e, item.view, item.sectionId)}
-                  className={`group relative py-5 text-[14px] font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                    isActive
-                      ? 'text-brand-600'
-                      : 'text-ink-600 hover:text-ink-950'
-                  }`}
-                >
-                  {item.label}
-                  <span
-                    className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity duration-150 ${
-                      isActive
-                        ? 'opacity-100 bg-brand-600'
-                        : 'opacity-0 bg-ink-900 group-hover:opacity-100'
-                    }`}
-                    aria-hidden="true"
-                  />
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Zone 3: Single primary corporate action + mobile menu button */}
-          <div className="flex items-center gap-3 shrink-0">
-            <FluentButton
-              variant="primary"
-              size="sm"
-              className="hidden sm:inline-flex"
+      <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-14">
+        {searchOpen ? (
+          /* Microsoft.com-style inline expanding header search bar */
+          <div className="flex items-center gap-3 h-[54px] relative">
+            <button
+              type="button"
               onClick={() => {
-                setMobileOpen(false);
-                onNavigateView('corporate', 'contact');
+                setSearchOpen(false);
+                setQuery('');
               }}
+              className="flex items-center gap-2 shrink-0 pr-3 cursor-pointer"
+              aria-label="RACKROOT Home"
             >
-              Contact Us
-            </FluentButton>
+              <BrandMark size={22} />
+              <span className="hidden sm:inline font-display text-[15px] font-bold tracking-[0.06em] text-ink-950">
+                RACKROOT
+              </span>
+            </button>
+
+            <div className="flex-1 flex items-center h-9 border border-ink-900 bg-white px-3">
+              <input
+                ref={inputRef}
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search solutions, capabilities, industries, delivery stages..."
+                className="w-full text-[13px] text-ink-900 placeholder:text-ink-500 bg-transparent focus:outline-none"
+                aria-label="Search RACKROOT"
+              />
+              <Search className="w-4 h-4 text-ink-700 shrink-0 ml-2" aria-hidden="true" />
+            </div>
 
             <button
               type="button"
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[4px] border border-ink-150 text-ink-700 hover:bg-ink-50 hover:text-ink-950 transition-colors"
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav-panel"
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() => {
+                setSearchOpen(false);
+                setQuery('');
+              }}
+              className="h-9 px-4 text-[13px] text-ink-700 border border-ink-200 hover:bg-ink-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              Cancel
             </button>
-          </div>
-        </div>
-      </Container>
 
-      {/* Mobile Navigation Sheet */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-panel"
-          className="lg:hidden border-t border-ink-100 bg-white fluent-shadow-md"
-        >
-          <Container className="py-4">
-            <nav className="flex flex-col divide-y divide-ink-100" aria-label="Mobile navigation">
-              {NAV_LINKS.map((item) => {
-                const isActive =
-                  item.view === 'design-system' && activeView === 'design-system';
-                return (
-                  <a
+            {/* Search Results Dropdown */}
+            <div className="absolute left-0 right-0 top-[54px] bg-white border border-ink-150 fluent-shadow-md z-50 max-h-[380px] overflow-y-auto">
+              {results.length === 0 ? (
+                <div className="px-5 py-6 text-[13px] text-ink-500">
+                  No matching items found for “{query}”.
+                </div>
+              ) : (
+                <div className="divide-y divide-ink-100">
+                  {results.map((r, i) => (
+                    <button
+                      key={`${r.category}-${r.title}-${i}`}
+                      type="button"
+                      onClick={() => {
+                        setSearchOpen(false);
+                        setQuery('');
+                        r.action();
+                      }}
+                      className="w-full text-left px-5 py-3.5 hover:bg-ink-50 transition-colors cursor-pointer flex flex-col gap-0.5"
+                    >
+                      <div className="flex items-center gap-2 text-[12px] text-ink-500">
+                        <span className="text-brand-600 font-medium">{r.category}</span>
+                      </div>
+                      <div className="text-[14px] font-semibold text-ink-900">{r.title}</div>
+                      <div className="text-[12.5px] text-ink-600 line-clamp-1">{r.description}</div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          /* Microsoft.com-style 54px crisp navigation row */
+          <div className="flex items-center justify-between gap-4 h-[54px]">
+            {/* Left Zone: Brand + Primary Links (Microsoft layout) */}
+            <div className="flex items-center gap-7 min-w-0">
+              {/* Mobile hamburger */}
+              <button
+                type="button"
+                className="lg:hidden inline-flex items-center justify-center w-9 h-9 text-ink-900 hover:bg-ink-50 cursor-pointer shrink-0"
+                aria-expanded={mobileOpen}
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                onClick={() => setMobileOpen((prev) => !prev)}
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onNavigateView('corporate');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-offset-4"
+                aria-label="RACKROOT Home"
+              >
+                <BrandMark size={22} />
+                <span className="font-display text-[16px] font-bold tracking-[0.06em] text-ink-950">
+                  RACKROOT
+                </span>
+              </button>
+
+              <nav
+                className="hidden lg:flex items-center gap-5"
+                aria-label="Primary navigation"
+              >
+                {navItems.map((item) => (
+                  <button
                     key={item.label}
-                    href={item.href}
-                    onClick={(e) => handleLinkClick(e, item.view, item.sectionId)}
-                    className={`py-3.5 text-[15px] font-medium flex items-center justify-between ${
-                      isActive ? 'text-brand-600' : 'text-ink-800 hover:text-brand-600'
+                    type="button"
+                    onClick={item.onClick}
+                    className={`relative py-1 text-[13px] whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
+                      item.active
+                        ? 'text-ink-950 font-medium'
+                        : 'text-ink-700 hover:text-ink-950'
+                    } after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[2px] ${
+                      item.active
+                        ? 'after:bg-ink-950'
+                        : 'after:bg-transparent hover:after:bg-ink-950'
                     }`}
                   >
-                    <span>{item.label}</span>
-                  </a>
-                );
-              })}
-              <div className="pt-4 pb-1">
-                <FluentButton
-                  variant="primary"
-                  size="md"
-                  className="w-full"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onNavigateView('corporate', 'contact');
-                  }}
-                >
-                  Contact Us
-                </FluentButton>
-              </div>
-            </nav>
-          </Container>
+                    {item.label}
+                  </button>
+                ))}
+              </nav>
+            </div>
+
+            {/* Right Zone: Search + Contact */}
+            <div className="flex items-center gap-4 sm:gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setSearchOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 text-[13px] text-ink-700 hover:text-ink-950 cursor-pointer py-1 whitespace-nowrap shrink-0"
+                aria-label="Search RACKROOT"
+              >
+                <span className="hidden xl:inline">Search</span>
+                <Search className="w-[15px] h-[15px]" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenDrawer({ kind: 'contact' });
+                }}
+                className="h-8 px-3.5 text-[13px] font-medium bg-brand-600 text-white hover:bg-brand-700 transition-colors duration-150 rounded-[2px] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Contact Us
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-ink-150 bg-ink-50">
+          <nav className="flex flex-col divide-y divide-ink-150" aria-label="Mobile navigation">
+            {navItems.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  item.onClick();
+                }}
+                className={`w-full text-left px-6 py-4 text-[15px] cursor-pointer ${
+                  item.active
+                    ? 'text-brand-600 font-semibold bg-white'
+                    : 'text-ink-900 hover:bg-white'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenDrawer({ kind: 'strategy', tab: 'growth' });
+              }}
+              className="w-full text-left px-6 py-4 text-[15px] text-ink-900 hover:bg-white cursor-pointer"
+            >
+              Africa-Wide Strategy
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenDrawer({ kind: 'governance' });
+              }}
+              className="w-full text-left px-6 py-4 text-[15px] text-ink-900 hover:bg-white cursor-pointer"
+            >
+              Quality &amp; Governance
+            </button>
+          </nav>
         </div>
       )}
     </header>
