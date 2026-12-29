@@ -3,15 +3,11 @@ import {
   ArrowUp,
   ChevronLeft,
   ChevronRight,
-  Cloud,
-  Cpu,
   FileText,
   Layers,
   Mail,
-  Network,
   Pause,
   Play,
-  ShieldCheck,
 } from 'lucide-react';
 import { CardArtwork, SpotlightBannerVisual } from './MicrosoftArtwork';
 import { PDF_PROFILE_URL, SERVICE_PILLARS, type ServicePillar } from '../data/rackroot';
@@ -47,33 +43,6 @@ const PILLAR_CARD_COPY: Record<
     cta: 'Explore IoT',
   },
 };
-
-const QUICK_LINKS: {
-  id: ServicePillar['id'];
-  label: string;
-  icon: React.ReactNode;
-}[] = [
-  {
-    id: 'infrastructure',
-    label: 'IT & digital infrastructure',
-    icon: <Network className="w-9 h-9 text-ink-900" strokeWidth={1.5} aria-hidden="true" />,
-  },
-  {
-    id: 'cloud',
-    label: 'Cloud & platform engineering',
-    icon: <Cloud className="w-9 h-9 text-ink-900" strokeWidth={1.5} aria-hidden="true" />,
-  },
-  {
-    id: 'cybersecurity',
-    label: 'Cybersecurity & digital trust',
-    icon: <ShieldCheck className="w-9 h-9 text-ink-900" strokeWidth={1.5} aria-hidden="true" />,
-  },
-  {
-    id: 'iot',
-    label: 'IoT & intelligent systems',
-    icon: <Cpu className="w-9 h-9 text-ink-900" strokeWidth={1.5} aria-hidden="true" />,
-  },
-];
 
 const ORG_CARDS: {
   kind: 'delivery' | 'industries' | 'governance' | 'partnerships';
@@ -147,31 +116,8 @@ export function MicrosoftHome({ onOpenDrawer, onNavigateView }: MicrosoftHomePro
 
   return (
     <div className="bg-white">
-      {/* 1. Centered 4-icon quick-link row — exact microsoft.com/en-us rhythm */}
-      <section aria-label="Quick links to service pillars" className="py-12 lg:py-16">
-        <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 text-center">
-            {QUICK_LINKS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onOpenDrawer({ kind: 'pillar', pillarId: item.id })}
-                className="group flex flex-col items-center gap-3 cursor-pointer focus-visible:outline-offset-4"
-              >
-                <div className="transition-transform duration-150 group-hover:-translate-y-0.5">
-                  {item.icon}
-                </div>
-                <span className="text-[14px] font-semibold text-brand-600 underline decoration-brand-600/70 underline-offset-4 group-hover:text-brand-800 group-hover:decoration-brand-800 leading-snug max-w-[20ch]">
-                  {item.label}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. First 4-Column Card Grid — Service Pillars */}
-      <section aria-label="Core service pillars" className="pb-16 lg:pb-20">
+      {/* 1. First 4-Column Card Grid — Service Pillars */}
+      <section aria-label="Core service pillars" className="pt-10 lg:pt-14 pb-16 lg:pb-20">
         <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {SERVICE_PILLARS.map((pillar) => {
