@@ -1,19 +1,17 @@
 import { Globe } from 'lucide-react';
-import { PDF_PROFILE_URL } from '../data/rackroot';
-import type { AppView, DrawerTopic } from './Navbar';
+import type { DrawerTopic } from './Navbar';
 
 interface FooterProps {
-  onNavigateView: (view: AppView) => void;
   onOpenDrawer: (topic: DrawerTopic) => void;
 }
 
-export function Footer({ onNavigateView, onOpenDrawer }: FooterProps) {
+export function Footer({ onOpenDrawer }: FooterProps) {
   const columns: {
     heading: string;
-    links: { label: string; onClick?: () => void; href?: string }[];
+    links: { label: string; onClick: () => void }[];
   }[] = [
     {
-      heading: 'What’s inside',
+      heading: 'Solutions',
       links: [
         {
           label: 'IT & Digital Infrastructure',
@@ -34,11 +32,11 @@ export function Footer({ onNavigateView, onOpenDrawer }: FooterProps) {
       ],
     },
     {
-      heading: 'Organisation',
+      heading: 'Company',
       links: [
         { label: 'About RACKROOT', onClick: () => onOpenDrawer({ kind: 'about' }) },
-        { label: 'Vision, Mission & Values', onClick: () => onOpenDrawer({ kind: 'about' }) },
-        { label: 'Company at a Glance', onClick: () => onOpenDrawer({ kind: 'about' }) },
+        { label: 'Vision & Values', onClick: () => onOpenDrawer({ kind: 'about' }) },
+        { label: 'Who We Are', onClick: () => onOpenDrawer({ kind: 'about' }) },
         { label: 'Why RACKROOT', onClick: () => onOpenDrawer({ kind: 'about' }) },
       ],
     },
@@ -54,40 +52,46 @@ export function Footer({ onNavigateView, onOpenDrawer }: FooterProps) {
     {
       heading: 'Delivery',
       links: [
-        { label: 'Seven-stage framework', onClick: () => onOpenDrawer({ kind: 'delivery' }) },
+        { label: 'How we work', onClick: () => onOpenDrawer({ kind: 'delivery' }) },
         {
           label: 'Technical capabilities',
           onClick: () => onOpenDrawer({ kind: 'pillar', pillarId: 'cloud' }),
         },
         { label: 'Partner ecosystem', onClick: () => onOpenDrawer({ kind: 'industries' }) },
-        { label: 'Quality & governance', onClick: () => onOpenDrawer({ kind: 'governance' }) },
+        { label: 'Quality & security', onClick: () => onOpenDrawer({ kind: 'governance' }) },
       ],
     },
     {
-      heading: 'Strategy',
+      heading: 'Direction',
       links: [
         {
-          label: 'Africa-wide growth',
+          label: 'Regional & global reach',
           onClick: () => onOpenDrawer({ kind: 'strategy', tab: 'growth' }),
         },
         {
-          label: 'Innovation & R&D',
+          label: 'Innovation & focus areas',
           onClick: () => onOpenDrawer({ kind: 'strategy', tab: 'innovation' }),
         },
         {
           label: 'Strategic partnerships',
           onClick: () => onOpenDrawer({ kind: 'strategy', tab: 'partnerships' }),
         },
-        { label: 'Case study standard', onClick: () => onOpenDrawer({ kind: 'governance' }) },
+        { label: 'Responsible technology', onClick: () => onOpenDrawer({ kind: 'governance' }) },
       ],
     },
     {
-      heading: 'Resources',
+      heading: 'Connect',
       links: [
-        { label: 'Company Profile PDF', href: PDF_PROFILE_URL },
-        { label: 'Fluent Design System', onClick: () => onNavigateView('design-system') },
-        { label: 'Contact RACKROOT', onClick: () => onOpenDrawer({ kind: 'contact' }) },
-        { label: 'Responsible technology', onClick: () => onOpenDrawer({ kind: 'governance' }) },
+        {
+          label: 'Talk to our team',
+          onClick: () => onOpenDrawer({ kind: 'contact' }),
+        },
+        {
+          label: 'Partner with us',
+          onClick: () => onOpenDrawer({ kind: 'contact', topic: 'Strategic Partnership' }),
+        },
+        { label: 'Privacy & data care', onClick: () => onOpenDrawer({ kind: 'governance' }) },
+        { label: 'General enquiries', onClick: () => onOpenDrawer({ kind: 'contact' }) },
       ],
     },
   ];
@@ -95,7 +99,6 @@ export function Footer({ onNavigateView, onOpenDrawer }: FooterProps) {
   return (
     <footer className="bg-ink-75 text-ink-600">
       <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14 pt-10 pb-6">
-        {/* Exact Microsoft 6-column mega-footer */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-8 gap-y-10 pb-10">
           {columns.map((col) => (
             <div key={col.heading}>
@@ -105,24 +108,13 @@ export function Footer({ onNavigateView, onOpenDrawer }: FooterProps) {
               <ul className="space-y-2.5 text-[11.5px] leading-snug">
                 {col.links.map((lnk) => (
                   <li key={lnk.label}>
-                    {lnk.href ? (
-                      <a
-                        href={lnk.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-ink-600 hover:text-ink-950 hover:underline underline-offset-2 transition-colors"
-                      >
-                        {lnk.label}
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={lnk.onClick}
-                        className="text-left text-ink-600 hover:text-ink-950 hover:underline underline-offset-2 transition-colors cursor-pointer"
-                      >
-                        {lnk.label}
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={lnk.onClick}
+                      className="text-left text-ink-600 hover:text-ink-950 hover:underline underline-offset-2 transition-colors cursor-pointer"
+                    >
+                      {lnk.label}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -130,19 +122,18 @@ export function Footer({ onNavigateView, onOpenDrawer }: FooterProps) {
           ))}
         </div>
 
-        {/* Exact Microsoft bottom locale + legal utility bar */}
         <div className="pt-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[11.5px] text-ink-600">
           <div className="flex flex-wrap items-center gap-5">
             <span className="inline-flex items-center gap-2 text-ink-700">
               <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>English (Kenya · Africa · Global)</span>
+              <span>English (East Africa · Global)</span>
             </span>
             <button
               type="button"
               onClick={() => onOpenDrawer({ kind: 'governance' })}
               className="hover:text-ink-950 hover:underline cursor-pointer"
             >
-              Privacy &amp; Data Protection
+              Privacy &amp; Data Care
             </button>
           </div>
 
@@ -159,14 +150,7 @@ export function Footer({ onNavigateView, onOpenDrawer }: FooterProps) {
               onClick={() => onOpenDrawer({ kind: 'governance' })}
               className="hover:text-ink-950 hover:underline cursor-pointer"
             >
-              Transparency notice
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateView('design-system')}
-              className="hover:text-ink-950 hover:underline cursor-pointer"
-            >
-              Design System
+              Responsible technology
             </button>
             <span className="text-ink-600">© RACKROOT {new Date().getFullYear()}</span>
           </div>

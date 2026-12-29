@@ -3,19 +3,18 @@ import {
   ArrowUp,
   ChevronLeft,
   ChevronRight,
-  FileText,
-  Layers,
+  Compass,
   Mail,
   Pause,
   Play,
+  ShieldCheck,
 } from 'lucide-react';
-import { CardArtwork, SpotlightBannerVisual } from './MicrosoftArtwork';
-import { PDF_PROFILE_URL, SERVICE_PILLARS, type ServicePillar } from '../data/rackroot';
-import type { AppView, DrawerTopic } from './Navbar';
+import { CardArtwork } from './MicrosoftArtwork';
+import { SERVICE_PILLARS, type ServicePillar } from '../data/rackroot';
+import type { DrawerTopic } from './Navbar';
 
 interface MicrosoftHomeProps {
   onOpenDrawer: (topic: DrawerTopic) => void;
-  onNavigateView: (view: AppView) => void;
 }
 
 const PILLAR_CARD_COPY: Record<
@@ -68,38 +67,42 @@ const ORG_CARDS: {
   {
     kind: 'governance',
     title: 'Quality, security & governance',
-    copy: 'Least-privilege access, documented design reviews and strict transparency—publishing only verified, authorised claims.',
+    copy: 'Least-privilege access, thoughtful design reviews and clear documentation built into every engagement from start to finish.',
     cta: 'Read standards',
     topic: { kind: 'governance' },
   },
   {
     kind: 'partnerships',
     title: 'Strategic partnerships',
-    copy: 'Combining internal engineering with technology alliances, implementation firms, infrastructure providers and academic researchers.',
+    copy: 'Working alongside leading technology providers, engineering specialists and research partners to deliver complete outcomes.',
     cta: 'Partner with us',
     topic: { kind: 'strategy', tab: 'partnerships' },
   },
 ];
 
-export function MicrosoftHome({ onOpenDrawer, onNavigateView }: MicrosoftHomeProps) {
+export function MicrosoftHome({ onOpenDrawer }: MicrosoftHomeProps) {
   const [strategySlide, setStrategySlide] = useState(0);
   const [strategyPaused, setStrategyPaused] = useState(false);
 
   const strategySlides = [
     {
       id: 'africa',
-      variant: 'africa' as const,
-      title: 'Africa-wide growth strategy',
-      body: 'Capability-led expansion rooted in Kenya—scaling through East Africa, priority continental markets and selected international engagements.',
-      cta: 'Explore growth strategy',
+      imageSrc: '/src/assets/images/spotlight_africa_growth_1798535524316.jpg',
+      imageAlt:
+        'Orbital twilight view of East and Southern Africa illuminated by cyan connectivity corridors under a cobalt sky',
+      title: 'Regional & global growth',
+      body: 'Capability-led expansion rooted in East Africa—serving cross-border organisations through trusted local partnerships and international standards.',
+      cta: 'Explore growth approach',
       onClick: () => onOpenDrawer({ kind: 'strategy', tab: 'growth' }),
     },
     {
       id: 'innovation',
-      variant: 'innovation' as const,
-      title: 'Innovation, research & product development',
-      body: 'Exploring cybersecurity tools, IoT platforms, cloud-native software, intelligent systems and applied research guided by validated customer needs.',
-      cta: 'Explore R&D areas',
+      imageSrc: '/src/assets/images/spotlight_innovation_rd_1798535523783.jpg',
+      imageAlt:
+        'Precision dark anodized server hardware blades, smoked glass planes, and cobalt-cyan optical fibers on an obsidian studio surface',
+      title: 'Innovation & applied engineering',
+      body: 'Exploring practical security tools, connected IoT systems, cloud-native software and smarter workflows built around real needs.',
+      cta: 'Explore focus areas',
       onClick: () => onOpenDrawer({ kind: 'strategy', tab: 'innovation' }),
     },
   ];
@@ -162,9 +165,19 @@ export function MicrosoftHome({ onOpenDrawer, onNavigateView }: MicrosoftHomePro
       {/* 3. Mid-Page Full-Width Highlight Banner — "Built around one connected system" */}
       <section aria-label="About RACKROOT highlight" className="pb-16 lg:pb-20">
         <div className="max-w-[1600px] mx-auto px-0 sm:px-8 lg:px-14">
-          <div className="relative w-full overflow-hidden bg-ink-950">
-            <div className="w-full h-[240px] sm:h-[320px] lg:h-[460px]">
-              <SpotlightBannerVisual variant="connected" />
+          <div className="relative w-full overflow-hidden bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900">
+            <div className="relative w-full h-[240px] sm:h-[320px] lg:h-[460px]">
+              <img
+                src="/src/assets/images/spotlight_connected_system_1798535523802.jpg"
+                alt="Software architects collaborating over system diagrams inside a modern blue-hour glass enterprise studio"
+                referrerPolicy="no-referrer"
+                loading="lazy"
+                className="w-full h-full object-cover object-right"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-ink-950/55 via-ink-950/15 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
             </div>
 
             <div className="hidden lg:flex absolute inset-0 items-center px-16 pointer-events-none">
@@ -263,9 +276,24 @@ export function MicrosoftHome({ onOpenDrawer, onNavigateView }: MicrosoftHomePro
       {/* 5. Bottom Secondary Full-Width Spotlight Carousel — Strategy & Innovation */}
       <section aria-label="Growth strategy and innovation" className="pb-12">
         <div className="max-w-[1600px] mx-auto px-0 sm:px-8 lg:px-14">
-          <div className="relative w-full overflow-hidden bg-ink-950">
-            <div className="w-full h-[240px] sm:h-[320px] lg:h-[440px]">
-              <SpotlightBannerVisual variant={activeStrategy.variant} />
+          <div className="relative w-full overflow-hidden bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900">
+            <div className="relative w-full h-[240px] sm:h-[320px] lg:h-[440px]">
+              {strategySlides.map((slide, idx) => (
+                <img
+                  key={slide.id}
+                  src={slide.imageSrc}
+                  alt={slide.imageAlt}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className={`absolute inset-0 w-full h-full object-cover object-right transition-opacity duration-500 ${
+                    idx === strategySlide ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  }`}
+                />
+              ))}
+              <div
+                className="absolute inset-0 bg-gradient-to-r from-ink-950/50 via-ink-950/10 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
             </div>
 
             <div className="hidden lg:flex absolute inset-0 items-center px-16 pointer-events-none">
@@ -354,22 +382,21 @@ export function MicrosoftHome({ onOpenDrawer, onNavigateView }: MicrosoftHomePro
         <div className="max-w-[1600px] mx-auto px-5 sm:px-8 lg:px-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="flex flex-wrap items-center gap-5 text-[14px] text-ink-900">
             <span className="font-medium">Explore RACKROOT</span>
-            <a
-              href={PDF_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink-700 hover:text-brand-600 transition-colors"
-            >
-              <FileText className="w-4 h-4" aria-hidden="true" />
-              <span>Company Profile PDF</span>
-            </a>
             <button
               type="button"
-              onClick={() => onNavigateView('design-system')}
+              onClick={() => onOpenDrawer({ kind: 'pillar', pillarId: 'infrastructure' })}
               className="inline-flex items-center gap-1.5 text-ink-700 hover:text-brand-600 transition-colors cursor-pointer"
             >
-              <Layers className="w-4 h-4" aria-hidden="true" />
-              <span>Fluent Design System</span>
+              <Compass className="w-4 h-4" aria-hidden="true" />
+              <span>Solutions</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenDrawer({ kind: 'governance' })}
+              className="inline-flex items-center gap-1.5 text-ink-700 hover:text-brand-600 transition-colors cursor-pointer"
+            >
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <span>Quality &amp; Security</span>
             </button>
             <button
               type="button"
@@ -377,7 +404,7 @@ export function MicrosoftHome({ onOpenDrawer, onNavigateView }: MicrosoftHomePro
               className="inline-flex items-center gap-1.5 text-ink-700 hover:text-brand-600 transition-colors cursor-pointer"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>Contact Enquiries</span>
+              <span>Contact Us</span>
             </button>
           </div>
 

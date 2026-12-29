@@ -1,48 +1,30 @@
 /**
- * RACKROOT Official Corporate Content
- * Sourced faithfully from RACKROOT_Company_Profile_Final_Designed_b7cd1a6b.pdf (Sections 01–17).
- * Strictly preserves factual accuracy: no fabricated clients, certifications, or unverified metrics.
+ * RACKROOT Public Marketing & Technology Content
+ * High-level, accessible positioning written for both business leaders and technical teams.
+ * Private corporate records, internal notes, and formal filings are kept off the public web.
  */
-
-export const PDF_PROFILE_URL =
-  '/assets/aistudio/RACKROOT_Company_Profile_Final_Designed_b7cd1a6b.pdf';
 
 export const COMPANY_META = {
   brand: 'RACKROOT',
   tagline: 'Intelligence in Every Connection.',
   signoff: 'Technology without boundaries.',
-  geography: 'Kenya · Africa · Global',
+  geography: 'East Africa · Global',
   focusSummary: 'IT & Digital Infrastructure / Cloud Engineering / Cybersecurity / IoT',
 };
 
 export const COMPANY_AT_A_GLANCE = [
-  { label: 'Brand', value: 'RACKROOT' },
-  { label: 'Tagline', value: 'Intelligence in Every Connection.' },
-  { label: 'Business focus', value: 'Technology solutions, digital infrastructure and intelligent systems' },
+  { label: 'Focus', value: 'Enterprise technology solutions, digital infrastructure and connected systems' },
   {
-    label: 'Core disciplines',
-    value:
-      'IT & digital infrastructure; cloud & platform engineering; cybersecurity & digital trust; IoT & intelligent systems',
+    label: 'Capabilities',
+    value: 'IT infrastructure, cloud engineering, cybersecurity and IoT systems',
   },
   {
-    label: 'Origin and base',
-    value: 'Kenya (proposed operating base; formal registered details to be confirmed)',
+    label: 'Reach',
+    value: 'East Africa, with regional and international capability',
   },
   {
-    label: 'Market ambition',
-    value: 'Kenya, Africa-wide opportunities and selected international markets',
-  },
-  {
-    label: 'Operating model',
-    value: 'Integrated delivery supported by specialist technology and strategic partners',
-  },
-  {
-    label: 'Brand architecture',
-    value: 'One unified RACKROOT identity across services and products',
-  },
-  {
-    label: 'Long-term direction',
-    value: 'Build trusted solutions and develop proprietary technology where commercially and technically justified',
+    label: 'Approach',
+    value: 'One connected partner across design, delivery, security and support',
   },
 ];
 
@@ -50,86 +32,86 @@ export const VISION_AND_MISSION = {
   vision:
     'To become a globally respected technology institution originating from Africa, known for engineering secure, intelligent and connected digital environments that advance organisations and communities.',
   mission:
-    'To design, implement and support dependable technology solutions across IT, cloud, cybersecurity and IoT—combining engineering discipline, practical innovation and trusted partnerships to help clients operate with confidence and move forward.',
+    'To design, implement and support dependable technology solutions across IT, cloud, cybersecurity and IoT—combining engineering discipline, practical innovation and trusted partnerships so organisations can operate with confidence.',
 };
 
 export const CORE_VALUES = [
   {
     title: 'Engineering excellence',
     description:
-      'Sound architecture, disciplined implementation and solutions built for real operating conditions.',
+      'Sound architecture, disciplined execution and solutions built for real-world conditions.',
   },
   {
     title: 'Security by design',
     description:
-      'Protection, privacy and resilience considered from the beginning—not as afterthoughts.',
+      'Protection, privacy and resilience built in from day one—never added as an afterthought.',
   },
   {
     title: 'Integrity',
-    description: 'Clear communication, responsible scoping and transparent conduct.',
+    description: 'Clear communication, responsible scoping and straightforward advice.',
   },
   {
     title: 'Innovation with purpose',
     description:
-      'Pursuing new technologies when they solve meaningful problems and create measurable value.',
+      'Adopting new technologies when they solve meaningful problems and deliver lasting value.',
   },
   {
     title: 'Partnership',
     description:
-      'Working collaboratively with clients, technology providers and specialist partners.',
+      'Working closely with client teams, technology providers and specialist partners.',
   },
   {
     title: 'Reliability',
-    description: 'Designing for continuity, maintainability and dependable support.',
+    description: 'Designing systems that are stable, maintainable and easy to support over time.',
   },
   {
-    title: 'Learning and adaptability',
+    title: 'Adaptability',
     description:
-      'Continuously developing skills as technologies, threats and client needs evolve.',
+      'Staying sharp as platforms, security threats and business priorities evolve.',
   },
   {
-    title: 'African ambition, global standards',
+    title: 'Global standards',
     description:
-      'Building from Africa while measuring our work against international expectations.',
+      'Building from Africa while measuring our engineering against international benchmarks.',
   },
 ];
 
 export const WHY_RACKROOT = [
   {
     index: '01',
-    title: 'Integrated thinking',
+    title: 'Connected thinking',
     description:
-      'Infrastructure, cloud, security and connected devices approached as parts of a unified technology environment.',
+      'We treat infrastructure, cloud, security and devices as one ecosystem rather than disconnected pieces.',
   },
   {
     index: '02',
-    title: 'End-to-end perspective',
+    title: 'End-to-end accountability',
     description:
-      'An intended delivery model spanning discovery, architecture, implementation, integration, documentation and ongoing support.',
+      'From early discovery and design through deployment, handover and ongoing support.',
   },
   {
     index: '03',
-    title: 'Security-conscious engineering',
+    title: 'Security built in',
     description:
-      'Risk, access control, resilience and operational visibility considered throughout solution design.',
+      'Access control, resilience and clear visibility are part of every solution from the start.',
   },
   {
     index: '04',
-    title: 'Practical innovation',
+    title: 'Practical over hype',
     description:
-      'Focused on solutions that address defined business and operational needs, rather than technology for its own sake.',
+      'Every recommendation serves a clear operational or business goal—never technology for its own sake.',
   },
   {
     index: '05',
-    title: 'Partner-enabled capability',
+    title: 'Right-sized partnerships',
     description:
-      'Working with qualified specialist providers and platforms while maintaining clear project coordination.',
+      'We bring in trusted specialist providers where needed while keeping coordination simple for you.',
   },
   {
     index: '06',
-    title: 'Long-term orientation',
+    title: 'Built to last',
     description:
-      'Durable client relationships, maintainable solutions and recurring support arrangements.',
+      'Clean documentation, maintainable setups and long-term support relationships.',
   },
 ];
 
@@ -154,31 +136,31 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     shortTitle: 'IT Infrastructure',
     scopeTag: 'Workplaces · Networks · Continuity',
     summary:
-      'We help organisations establish and maintain the technology foundations required for secure, reliable day-to-day operations.',
+      'We build and maintain the core technology foundations organisations rely on every day—fast, dependable and ready to scale.',
     capabilities: [
       {
-        title: 'IT infrastructure planning and deployment',
-        detail: 'Assessment and design of workplace, server, storage and network environments.',
+        title: 'Infrastructure planning & deployment',
+        detail: 'Design and rollout of workplace, server, storage and network environments.',
       },
       {
-        title: 'Network design and implementation',
-        detail: 'Structured LAN/WAN, wireless, routing, switching and connectivity solutions.',
+        title: 'Network engineering',
+        detail: 'Reliable LAN/WAN, wireless, routing, switching and site connectivity.',
       },
       {
         title: 'Systems integration',
-        detail: 'Connecting platforms, infrastructure and business systems to improve interoperability.',
+        detail: 'Connecting platforms and business tools so teams work smoothly without silos.',
       },
       {
-        title: 'Endpoint and workplace technology',
-        detail: 'Device configuration, management, collaboration environments and user support.',
+        title: 'Workplace & endpoint technology',
+        detail: 'Device setup, collaboration tools, management and day-to-day user support.',
       },
       {
-        title: 'IT operations and managed support',
-        detail: 'Monitoring, maintenance, troubleshooting and lifecycle planning, subject to agreed service scope.',
+        title: 'Operations & managed support',
+        detail: 'Proactive monitoring, maintenance, troubleshooting and lifecycle planning.',
       },
       {
-        title: 'Backup and continuity foundations',
-        detail: 'Backup design, recovery planning and resilience measures.',
+        title: 'Backup & continuity',
+        detail: 'Practical backup and recovery planning that keeps critical work protected.',
       },
     ],
   },
@@ -189,31 +171,31 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     shortTitle: 'Cloud Engineering',
     scopeTag: 'Landing Zones · Migration · DevOps',
     summary:
-      'We support organisations in adopting, modernising and operating cloud-based environments with attention to performance, security, cost and maintainability.',
+      'We help organisations move to, modernise and run cloud platforms with balanced performance, security and cost control.',
     capabilities: [
       {
-        title: 'Cloud readiness and strategy',
-        detail: 'Current-state assessment, workload planning and migration roadmaps.',
+        title: 'Cloud readiness & roadmaps',
+        detail: 'Plain-language assessment of what to move, when to move it and expected impact.',
       },
       {
-        title: 'Cloud architecture and deployment',
-        detail: 'Design of scalable environments, landing zones, identity foundations and core services.',
+        title: 'Cloud architecture & setup',
+        detail: 'Scalable environments, identity foundations, landing zones and core services.',
       },
       {
-        title: 'Migration and modernisation',
-        detail: 'Planning and execution support for infrastructure, applications and data moving to cloud platforms.',
+        title: 'Migration & modernisation',
+        detail: 'Structured transitions for applications, workloads and data with minimal disruption.',
       },
       {
-        title: 'Cloud operations and optimisation',
-        detail: 'Monitoring, governance, cost visibility, performance and reliability improvements.',
+        title: 'Cloud operations & cost control',
+        detail: 'Ongoing visibility, governance, reliability tuning and spend optimisation.',
       },
       {
-        title: 'Platform and DevOps engineering',
-        detail: 'Automation, deployment pipelines, infrastructure as code and platform workflows where appropriate.',
+        title: 'Platform & DevOps automation',
+        detail: 'Repeatable deployment pipelines and infrastructure-as-code workflows.',
       },
       {
-        title: 'Hybrid and multi-environment integration',
-        detail: 'Connectivity and operational patterns spanning on-premises and cloud environments.',
+        title: 'Hybrid connectivity',
+        detail: 'Seamless patterns bridging on-premises systems with modern cloud services.',
       },
     ],
   },
@@ -224,31 +206,31 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     shortTitle: 'Cybersecurity',
     scopeTag: 'Identity · Controls · Readiness',
     summary:
-      'We help clients understand their cyber exposure and strengthen the controls, visibility and response capabilities needed to protect digital operations.',
+      'We help organisations reduce risk, protect sensitive data and build practical readiness against modern cyber threats.',
     capabilities: [
       {
-        title: 'Security assessments and advisory',
-        detail: 'Baseline reviews, risk identification, security posture assessments and remediation planning.',
+        title: 'Security assessments & advisory',
+        detail: 'Clear baseline reviews that surface real risks and prioritise practical fixes.',
       },
       {
-        title: 'Network and infrastructure security',
-        detail: 'Segmentation, secure configuration, perimeter controls and monitoring design.',
+        title: 'Network & infrastructure security',
+        detail: 'Segmentation, hardened configurations, perimeter defences and visibility.',
       },
       {
-        title: 'Identity and access management',
-        detail: 'Identity lifecycle, access governance, authentication and privileged access principles.',
+        title: 'Identity & access control',
+        detail: 'Making sure the right people—and only the right people—access critical systems.',
       },
       {
-        title: 'Endpoint and cloud security',
-        detail: 'Security configuration and monitoring for endpoints, workloads and cloud environments.',
+        title: 'Endpoint & cloud protection',
+        detail: 'Consistent security configuration and oversight across devices and cloud workloads.',
       },
       {
-        title: 'Security monitoring and response readiness',
-        detail: 'Log visibility, alerting workflows, incident preparation and response coordination.',
+        title: 'Monitoring & response readiness',
+        detail: 'Clear alerting, log visibility and calm incident preparation workflows.',
       },
       {
-        title: 'Security awareness and governance support',
-        detail: 'Practical awareness initiatives, policy support and security improvement planning.',
+        title: 'Awareness & governance',
+        detail: 'Practical team awareness and sensible policies people can actually follow.',
       },
     ],
   },
@@ -259,31 +241,31 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     shortTitle: 'IoT & Edge',
     scopeTag: 'Sensors · Telemetry · Automation',
     summary:
-      'We explore the connection between physical environments and digital intelligence—helping organisations capture operational data, monitor assets and automate selected processes.',
+      'We connect physical operations with digital insight—helping teams monitor equipment, track assets and automate routine workflows.',
     capabilities: [
       {
-        title: 'IoT architecture and consulting',
-        detail: 'Use-case discovery, device selection, connectivity and platform architecture.',
+        title: 'IoT strategy & architecture',
+        detail: 'Turning practical field challenges into clear connected-system blueprints.',
       },
       {
-        title: 'Device and sensor integration',
-        detail: 'Integration of sensors, gateways and connected equipment into operational systems.',
+        title: 'Sensor & gateway integration',
+        detail: 'Connecting field hardware, meters and equipment into operational platforms.',
       },
       {
-        title: 'Telemetry and monitoring',
-        detail: 'Collection and presentation of device, environmental and equipment data.',
+        title: 'Monitoring & telemetry',
+        detail: 'Collecting and presenting clear environmental, asset and equipment readings.',
       },
       {
-        title: 'Automation and control integration',
-        detail: 'Connecting data and control workflows to improve visibility and operational response.',
+        title: 'Workflow automation',
+        detail: 'Linking real-world signals directly to alerts and everyday operational actions.',
       },
       {
-        title: 'Edge and cloud integration',
-        detail: 'Design patterns for processing data close to devices and integrating it with cloud services.',
+        title: 'Edge-to-cloud design',
+        detail: 'Processing data close to the source and syncing seamlessly with cloud platforms.',
       },
       {
-        title: 'Prototyping and solution development',
-        detail: 'Exploration and validation of connected-system concepts before wider deployment.',
+        title: 'Concept prototyping',
+        detail: 'Validating connected ideas quickly before committing to full-scale rollout.',
       },
     ],
   },
@@ -296,11 +278,11 @@ export const TECHNICAL_CAPABILITY_MATRIX = [
   },
   {
     label: 'Cloud engineering',
-    value: 'Cloud architecture, migration planning, hybrid connectivity, platform operations and optimisation.',
+    value: 'Cloud architecture, migration planning, hybrid connectivity, platform operations and cost optimisation.',
   },
   {
     label: 'Cybersecurity',
-    value: 'Security assessments, identity, endpoint and network protection, monitoring design and response readiness.',
+    value: 'Risk reviews, identity, endpoint and network protection, monitoring design and response readiness.',
   },
   {
     label: 'IoT & edge',
@@ -308,58 +290,58 @@ export const TECHNICAL_CAPABILITY_MATRIX = [
   },
   {
     label: 'Automation',
-    value: 'Repeatable deployment, infrastructure automation, operational workflows and integration.',
+    value: 'Repeatable deployment, infrastructure automation, operational workflows and system integration.',
   },
   {
     label: 'Advisory & architecture',
-    value: 'Discovery, requirements, target-state design, technical roadmaps and solution documentation.',
+    value: 'Discovery, requirements, target-state design, technology roadmaps and documentation.',
   },
 ];
 
 export const INDUSTRIES = [
   {
-    name: 'Financial services and fintech',
-    focus: 'Secure infrastructure, identity, cloud environments, monitoring and resilience.',
+    name: 'Financial services & fintech',
+    focus: 'Resilient infrastructure, access governance, cloud platforms and operational continuity.',
     domain: 'Regulated',
   },
   {
-    name: 'Healthcare and life sciences',
-    focus: 'Reliable systems, access controls, connected equipment and secure handling of sensitive information.',
+    name: 'Healthcare & life sciences',
+    focus: 'Dependable systems, privacy-first access controls and connected clinical equipment.',
     domain: 'Critical',
   },
   {
-    name: 'Manufacturing and industry',
-    focus: 'Operational connectivity, asset monitoring, network security and industrial IoT foundations.',
+    name: 'Manufacturing & industry',
+    focus: 'Plant connectivity, asset monitoring, network protection and industrial IoT foundations.',
     domain: 'Operations',
   },
   {
-    name: 'Retail and commerce',
-    focus: 'Business systems, cloud platforms, endpoint management, connectivity and transaction-environment security.',
+    name: 'Retail & commerce',
+    focus: 'Reliable store systems, cloud platforms, endpoint management and transaction security.',
     domain: 'Commerce',
   },
   {
-    name: 'Education and research',
-    focus: 'Campus infrastructure, collaboration platforms, identity, cloud and connected learning environments.',
+    name: 'Education & research',
+    focus: 'Campus connectivity, collaboration environments, identity and digital learning systems.',
     domain: 'Institutional',
   },
   {
-    name: 'Government and public institutions',
-    focus: 'Digital infrastructure, secure platforms, systems integration and service continuity.',
+    name: 'Government & public sector',
+    focus: 'Secure platforms, digital infrastructure, system interoperability and service continuity.',
     domain: 'Public Sector',
   },
   {
-    name: 'Agriculture and agribusiness',
-    focus: 'Connected monitoring, telemetry, data platforms and digitally enabled operations.',
+    name: 'Agriculture & agribusiness',
+    focus: 'Connected field monitoring, telemetry, data platforms and smarter resource tracking.',
     domain: 'Primary',
   },
   {
-    name: 'Telecommunications and technology providers',
+    name: 'Telecoms & technology',
     focus: 'Infrastructure engineering, cloud platforms, integration and specialist delivery support.',
     domain: 'Infrastructure',
   },
   {
-    name: 'SMEs and growing enterprises',
-    focus: 'Right-sized IT foundations, managed support, cloud adoption and practical cybersecurity.',
+    name: 'Growing businesses & SMEs',
+    focus: 'Right-sized IT foundations, cloud adoption, practical security and responsive support.',
     domain: 'Enterprise',
   },
 ];
@@ -369,211 +351,206 @@ export const DELIVERY_STAGES = [
     step: '01',
     title: 'Discover',
     summary:
-      'Understand the organisation, users, current environment, risks, objectives and constraints.',
-    activities: 'Stakeholder interviews, discovery workshops and technical assessments.',
+      'Listen first—understanding your teams, current environment, challenges, goals and constraints.',
+    activities: 'Stakeholder conversations, discovery workshops and environment review.',
   },
   {
     step: '02',
     title: 'Architect',
     summary:
-      'Translate requirements into a proposed solution architecture, scope, dependencies and security considerations.',
-    activities: 'Target-state design, implementation approach and acceptance criteria.',
+      'Design a clear, practical blueprint covering structure, security, dependencies and trade-offs.',
+    activities: 'Target-state architecture, rollout approach and clear success criteria.',
   },
   {
     step: '03',
     title: 'Propose',
     summary:
-      'Present the scope of work, deliverables, responsibilities, assumptions and schedule for client review.',
-    activities: 'Commercial alignment, milestone definition and change-control approach.',
+      'Outline deliverables, timelines, responsibilities and scope transparently before work begins.',
+    activities: 'Scope alignment, milestone planning and simple change management.',
   },
   {
     step: '04',
     title: 'Implement',
     summary:
-      'Configure, deploy, migrate, integrate or develop the agreed solution using controlled implementation practices.',
-    activities: 'Staged execution, integration checkpoints and configuration management.',
+      'Build, configure, migrate or integrate using controlled, low-disruption engineering practices.',
+    activities: 'Staged rollout, integration checkpoints and clean configuration tracking.',
   },
   {
     step: '05',
     title: 'Validate',
     summary:
-      'Test functionality, security-relevant configurations, performance and agreed acceptance criteria.',
-    activities: 'Verification testing, issue resolution and readiness review.',
+      'Test performance, security configurations and real-world usability against agreed expectations.',
+    activities: 'Verification testing, issue resolution and operational readiness checks.',
   },
   {
     step: '06',
     title: 'Handover',
     summary:
-      'Provide relevant documentation, configuration records, knowledge transfer and operating guidance.',
-    activities: 'Runbooks, team walkthroughs and formal project acceptance.',
+      'Equip your team with clear documentation, operating guidance and practical knowledge transfer.',
+    activities: 'Plain-language runbooks, walkthroughs and formal sign-off.',
   },
   {
     step: '07',
     title: 'Support & improve',
     summary:
-      'Provide agreed support, monitoring, maintenance, optimisation and periodic reviews.',
-    activities: 'Lifecycle reviews, resilience checks and continuous improvement.',
+      'Stay engaged with agreed support, maintenance, optimisation and periodic reviews.',
+    activities: 'Lifecycle care, resilience checks and continuous improvement.',
   },
 ];
 
 export const ECOSYSTEM_ROLES = [
   {
-    role: 'Client',
-    responsibility: 'Defines the business need, operating context, constraints and desired outcomes.',
+    role: 'Client organisation',
+    responsibility: 'Sets business priorities, operating context, constraints and desired outcomes.',
   },
   {
     role: 'RACKROOT',
-    responsibility: 'Leads discovery, solution architecture, coordination, integration, quality oversight and agreed support.',
+    responsibility: 'Leads discovery, architecture, coordination, integration, quality oversight and support.',
   },
   {
-    role: 'Technology partners',
-    responsibility: 'Provide platforms, licences, specialist products, technical escalation and partner expertise under agreed arrangements.',
+    role: 'Technology providers',
+    responsibility: 'Supply core platforms, hardware, licensing and specialist product escalation.',
   },
   {
-    role: 'Specialist delivery partners',
-    responsibility: 'Support defined work packages where specialist skills, geographic coverage or additional capacity are required.',
+    role: 'Specialist partners',
+    responsibility: 'Contribute niche expertise or regional capacity under clear quality standards.',
   },
 ];
 
 export const QUALITY_PRINCIPLES = [
   {
-    title: 'Defined scope and acceptance criteria',
-    detail: 'Establish what is being delivered and how completion will be evaluated.',
+    title: 'Clear scope & outcomes',
+    detail: 'Define what success looks like in plain terms before implementation starts.',
   },
   {
-    title: 'Architecture and configuration review',
-    detail: 'Review key design choices and implementation details before production use.',
+    title: 'Design & config reviews',
+    detail: 'Double-check key architecture and security choices before going live.',
   },
   {
-    title: 'Testing and validation',
-    detail: 'Verify functionality and agreed technical requirements before handover.',
+    title: 'Real-world validation',
+    detail: 'Verify functionality, resilience and usability prior to handover.',
   },
   {
-    title: 'Documentation',
-    detail: 'Maintain relevant design, configuration, operational and handover records.',
+    title: 'Clean documentation',
+    detail: 'Leave behind accurate records your team can understand and maintain.',
   },
   {
-    title: 'Change management',
-    detail: 'Assess and approve material changes to scope, schedule or technical design.',
+    title: 'Disciplined change control',
+    detail: 'Assess and agree on scope or schedule adjustments transparently.',
   },
   {
     title: 'Continuous improvement',
-    detail: 'Use service reviews, lessons learned and client feedback to improve delivery.',
+    detail: 'Learn from every review and refine operations over time.',
   },
 ];
 
 export const RESPONSIBLE_TECH_COMMITMENTS = [
   {
-    title: 'Workplace and site safety',
-    detail: 'Follow applicable site rules, risk controls and safe working practices during installations and field activities.',
+    title: 'Workplace & site safety',
+    detail: 'Following site protocols and safe practices across installations and field work.',
   },
   {
-    title: 'Information confidentiality',
-    detail: 'Handle client information according to agreed confidentiality, access and retention requirements.',
+    title: 'Confidentiality by default',
+    detail: 'Protecting client information through strict access and handling discipline.',
   },
   {
-    title: 'Data protection',
-    detail: 'Design and deliver solutions with appropriate attention to privacy, lawful processing and data minimisation.',
+    title: 'Privacy & data care',
+    detail: 'Designing solutions with lawful processing and minimal data exposure in mind.',
   },
   {
-    title: 'Responsible technology use',
-    detail: 'Consider security, accessibility, maintainability and the operational consequences of automation and connected devices.',
+    title: 'Responsible engineering',
+    detail: 'Considering security, accessibility and maintainability in every connected system.',
   },
   {
-    title: 'Environmental awareness',
-    detail: 'Encourage efficient use of computing resources, responsible equipment lifecycle practices and appropriate disposal or recycling routes.',
+    title: 'Resource efficiency',
+    detail: 'Encouraging efficient computing and responsible hardware lifecycle practices.',
   },
 ];
 
 export const INNOVATION_AREAS = [
   {
-    title: 'Cybersecurity products',
-    detail: 'Tools for network visibility, threat detection, security analytics and cloud or identity protection.',
+    title: 'Cybersecurity tooling',
+    detail: 'Practical visibility, threat awareness and cloud or identity protection utilities.',
   },
   {
-    title: 'IoT platforms and devices',
-    detail: 'Device-management capabilities, sensor integrations, gateways and operational monitoring solutions.',
+    title: 'IoT platforms & gateways',
+    detail: 'Streamlined device management, sensor connectivity and operational monitoring.',
   },
   {
     title: 'Cloud-native software',
-    detail: 'Platforms and services designed for scalability, automation, integration and operational efficiency.',
+    detail: 'Scalable, maintainable platforms designed for automation and smooth integration.',
   },
   {
-    title: 'Intelligent systems',
-    detail: 'Data-driven monitoring, workflow automation and decision-support applications.',
+    title: 'Intelligent workflows',
+    detail: 'Data-informed monitoring, automation and everyday decision-support applications.',
   },
   {
-    title: 'Applied research and prototyping',
-    detail: 'Proofs of concept, technical validation and collaboration with universities, laboratories and industry partners.',
+    title: 'Applied research',
+    detail: 'Focused prototyping and collaboration with technical communities and research partners.',
   },
 ];
 
 export const CASE_STUDY_STANDARD = [
-  { label: 'Client context', value: 'The sector and operating challenge, published only with client permission.' },
-  { label: 'Requirement', value: 'The clearly defined business and technical objectives.' },
-  { label: 'Solution', value: 'The architecture, technologies and services delivered.' },
-  { label: 'Execution', value: 'Scope, delivery approach, integration and risk controls.' },
-  { label: 'Outcome', value: 'Verified results such as improved availability, reduced effort or successful migration.' },
-  { label: 'Evidence', value: 'Approved references, metrics, diagrams or client testimonials.' },
+  { label: 'Context', value: 'The sector and practical challenge, shared only with client approval.' },
+  { label: 'Objective', value: 'The business and technical goals the project needed to achieve.' },
+  { label: 'Solution', value: 'The architecture, platforms and services put in place.' },
+  { label: 'Execution', value: 'How rollout, integration and risk were managed responsibly.' },
+  { label: 'Outcome', value: 'Verified improvements in reliability, visibility or operational speed.' },
+  { label: 'Approval', value: 'Every published reference and metric is authorised before going live.' },
 ];
 
 export const PARTNERSHIP_TYPES = [
   {
     title: 'Technology alliances',
-    detail: 'Cloud, cybersecurity, networking, infrastructure and IoT providers.',
+    detail: 'Cloud, cybersecurity, networking, infrastructure and IoT platform providers.',
   },
   {
-    title: 'Implementation partnerships',
-    detail: 'Specialist engineering firms and regional delivery organisations.',
+    title: 'Delivery partnerships',
+    detail: 'Specialist engineering firms and regional implementation teams.',
   },
   {
-    title: 'Connectivity and infrastructure partners',
-    detail: 'Telecommunications, data-centre and managed infrastructure providers.',
+    title: 'Connectivity & infrastructure',
+    detail: 'Telecommunications, data-centre and managed infrastructure operators.',
   },
   {
-    title: 'Academic and innovation partners',
-    detail: 'Universities, research groups, incubators and technical communities.',
+    title: 'Research & academia',
+    detail: 'Universities, technical communities, labs and innovation hubs.',
   },
   {
-    title: 'Commercial and channel partners',
-    detail: 'Consultancies, systems integrators, distributors and organisations serving complementary markets.',
+    title: 'Channel & advisory',
+    detail: 'Consultancies, systems integrators and complementary market partners.',
   },
 ];
 
 export const GROWTH_PHASES = [
   {
-    phase: 'Phase 01',
-    horizon: 'Foundation',
-    region: 'Kenya',
-    summary:
-      'Establish the operating model, delivery standards, service portfolio, partner ecosystem and initial client relationships.',
-  },
-  {
-    phase: 'Phase 02',
-    horizon: 'Regional development',
+    phase: 'Stage 01',
+    horizon: 'Core Market',
     region: 'East Africa',
     summary:
-      'Pursue opportunities through partnerships and client demand in neighbouring East African markets, adapting to local regulatory, connectivity and operating requirements.',
+      'Strong operating foundations, disciplined delivery standards and deep local partner collaboration.',
   },
   {
-    phase: 'Phase 03',
-    horizon: 'Continental expansion',
-    region: 'Selected African markets',
+    phase: 'Stage 02',
+    horizon: 'Regional Reach',
+    region: 'Neighbouring Markets',
     summary:
-      'Build partner-led access to priority markets in West, Southern and other parts of Africa based on validated demand and delivery capacity.',
+      'Serving cross-border organisations through local relationships adapted to regional connectivity and regulations.',
   },
   {
-    phase: 'Phase 04',
-    horizon: 'International engagement',
-    region: 'Global opportunities',
+    phase: 'Stage 03',
+    horizon: 'Continental Growth',
+    region: 'Across Africa',
     summary:
-      'Pursue selected cross-border and global opportunities where RACKROOT can demonstrate a clear technical and commercial advantage.',
+      'Partner-led delivery into priority African markets backed by validated demand and local expertise.',
+  },
+  {
+    phase: 'Stage 04',
+    horizon: 'Global Engagement',
+    region: 'International',
+    summary:
+      'Selected international collaborations where engineering quality and agility create clear advantage.',
   },
 ];
 
-export const CORPORATE_DISCLOSURES = [
-  { label: 'Operating base', value: 'Kenya (formal registered office details to be published upon confirmation)' },
-  { label: 'Legal entity & registration', value: 'Corporate particulars available upon formal engagement confirmation' },
-  { label: 'Certifications & partner tiers', value: 'Stated in proposals only where independently verifiable competence is confirmed' },
-  { label: 'Business & partnership enquiries', value: 'Submitted via the direct enquiry form on this site' },
-];
+

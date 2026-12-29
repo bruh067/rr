@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { HeroBannerVisual } from './MicrosoftArtwork';
-import { PDF_PROFILE_URL } from '../data/rackroot';
 import type { DrawerTopic } from './Navbar';
 
 interface HeroProps {
@@ -10,13 +8,13 @@ interface HeroProps {
 
 interface Slide {
   id: string;
-  visual: 'primary' | 'secondary';
+  imageSrc: string;
+  imageAlt: string;
   title: string;
   description: string;
   primaryLabel: string;
   primaryAction: () => void;
   secondaryLabel?: string;
-  secondaryHref?: string;
   secondaryAction?: () => void;
 }
 
@@ -27,21 +25,25 @@ export function Hero({ onOpenDrawer }: HeroProps) {
   const slides: Slide[] = [
     {
       id: 'intelligence',
-      visual: 'primary',
+      imageSrc: '/src/assets/images/hero_rackroot_datacenter_1798535372905.jpg',
+      imageAlt:
+        'Enterprise data center corridor with matte obsidian server racks and subtle cobalt blue and cyan architectural lighting',
       title: 'Intelligence in Every Connection.',
       description:
-        'RACKROOT engineers IT infrastructure, cloud platforms, cybersecurity and intelligent IoT systems designed to work together as one resilient digital environment.',
+        'RACKROOT designs IT infrastructure, cloud platforms, cybersecurity and intelligent IoT systems built to work together as one dependable environment.',
       primaryLabel: 'Explore solutions',
       primaryAction: () => onOpenDrawer({ kind: 'pillar', pillarId: 'infrastructure' }),
-      secondaryLabel: 'View profile PDF',
-      secondaryHref: PDF_PROFILE_URL,
+      secondaryLabel: 'Talk to our team',
+      secondaryAction: () => onOpenDrawer({ kind: 'contact' }),
     },
     {
       id: 'partner',
-      visual: 'secondary',
+      imageSrc: '/src/assets/images/hero_rackroot_skyline_1798535372183.jpg',
+      imageAlt:
+        'Modern glass corporate skyline at blue-hour twilight with deep cobalt sky and cyan tower reflections',
       title: 'One unified technology partner',
       description:
-        'Built in Kenya with an Africa-wide outlook and global engineering standards. Security by design, practical innovation and long-term accountability across every engagement.',
+        'Engineered with an Africa-wide outlook and global standards. Security by design, practical innovation and long-term accountability across every engagement.',
       primaryLabel: 'Start a conversation',
       primaryAction: () => onOpenDrawer({ kind: 'contact' }),
       secondaryLabel: 'About RACKROOT',
@@ -61,11 +63,25 @@ export function Hero({ onOpenDrawer }: HeroProps) {
 
   return (
     <section aria-label="Featured highlights" className="w-full bg-white">
-      {/* Full-bleed edge-to-edge hero banner — exact microsoft.com/en-us silhouette */}
-      <div className="relative w-full overflow-hidden bg-ink-950">
-        {/* Visual canvas */}
-        <div className="relative w-full h-[260px] sm:h-[340px] lg:h-[520px] xl:h-[560px]">
-          <HeroBannerVisual variant={current.visual} />
+      {/* Full-bleed edge-to-edge hero banner */}
+      <div className="relative w-full overflow-hidden bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900">
+        <div className="relative w-full h-[260px] sm:h-[360px] lg:h-[520px] xl:h-[560px]">
+          {slides.map((slide, idx) => (
+            <img
+              key={slide.id}
+              src={slide.imageSrc}
+              alt={slide.imageAlt}
+              referrerPolicy="no-referrer"
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              className={`absolute inset-0 w-full h-full object-cover object-right transition-opacity duration-500 ${
+                idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            />
+          ))}
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-ink-950/55 via-ink-950/15 to-transparent pointer-events-none"
+            aria-hidden="true"
+          />
         </div>
 
         {/* Desktop floating crisp white overlay box on the left */}
@@ -87,17 +103,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
                   {current.primaryLabel}
                 </button>
 
-                {current.secondaryHref ? (
-                  <a
-                    href={current.secondaryHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[14px] font-semibold text-brand-600 hover:underline underline-offset-4 whitespace-nowrap"
-                  >
-                    <span>{current.secondaryLabel}</span>
-                    <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                  </a>
-                ) : current.secondaryAction ? (
+                {current.secondaryAction && (
                   <button
                     type="button"
                     onClick={current.secondaryAction}
@@ -106,14 +112,14 @@ export function Hero({ onOpenDrawer }: HeroProps) {
                     <span>{current.secondaryLabel}</span>
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>
-                ) : null}
+                )}
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Mobile / Tablet stacked text card below image (exact Microsoft responsive pattern) */}
+      {/* Mobile / Tablet stacked text card below image */}
       <div className="lg:hidden bg-white px-6 py-8 border-b border-ink-100">
         <h1 className="font-display text-[28px] sm:text-[32px] font-semibold leading-[1.18] tracking-[-0.02em] text-ink-950">
           {current.title}
@@ -129,17 +135,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
           >
             {current.primaryLabel}
           </button>
-          {current.secondaryHref ? (
-            <a
-              href={current.secondaryHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[14px] font-semibold text-brand-600 hover:underline"
-            >
-              <span>{current.secondaryLabel}</span>
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          ) : current.secondaryAction ? (
+          {current.secondaryAction && (
             <button
               type="button"
               onClick={current.secondaryAction}
@@ -148,11 +144,11 @@ export function Hero({ onOpenDrawer }: HeroProps) {
               <span>{current.secondaryLabel}</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </button>
-          ) : null}
+          )}
         </div>
       </div>
 
-      {/* Exact Microsoft centered carousel controls bar */}
+      {/* Centered carousel controls bar */}
       <div className="flex items-center justify-center gap-4 py-4 bg-white">
         <button
           type="button"

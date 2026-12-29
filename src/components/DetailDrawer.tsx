@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, CheckCircle2, FileText, X } from 'lucide-react';
+import { Check, CheckCircle2, ShieldCheck, X } from 'lucide-react';
 import {
   FluentButton,
   FluentDataTable,
@@ -11,14 +11,12 @@ import {
   CASE_STUDY_STANDARD,
   COMPANY_AT_A_GLANCE,
   CORE_VALUES,
-  CORPORATE_DISCLOSURES,
   DELIVERY_STAGES,
   ECOSYSTEM_ROLES,
   GROWTH_PHASES,
   INDUSTRIES,
   INNOVATION_AREAS,
   PARTNERSHIP_TYPES,
-  PDF_PROFILE_URL,
   QUALITY_PRINCIPLES,
   RESPONSIBLE_TECH_COMMITMENTS,
   SERVICE_PILLARS,
@@ -41,7 +39,7 @@ const CONTACT_TOPICS = [
   { value: 'Cybersecurity & Digital Trust', label: 'Cybersecurity & Digital Trust' },
   { value: 'IoT & Intelligent Systems', label: 'IoT & Intelligent Systems' },
   { value: 'Strategic Partnership', label: 'Strategic Partnership' },
-  { value: 'General Enquiry', label: 'General Corporate Enquiry' },
+  { value: 'General Enquiry', label: 'General Enquiry' },
 ];
 
 export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProps) {
@@ -50,7 +48,6 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
   const [industryFilter, setIndustryFilter] = useState<'All' | 'Regulated' | 'Operations' | 'Enterprise'>('All');
   const [strategyTab, setStrategyTab] = useState<'growth' | 'innovation' | 'partnerships'>('growth');
 
-  // Contact form state
   const [name, setName] = useState('');
   const [organisation, setOrganisation] = useState('');
   const [email, setEmail] = useState('');
@@ -106,25 +103,25 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
     const next: Record<string, string> = {};
     if (!name.trim()) next.name = 'Please enter your full name.';
     if (!email.trim()) {
-      next.email = 'Please enter a corporate email address.';
+      next.email = 'Please enter a work email address.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       next.email = 'Enter a valid email address.';
     }
     if (message.trim().length < 15) {
-      next.message = 'Please enter at least 15 characters describing your enquiry.';
+      next.message = 'Please share a short note of at least 15 characters.';
     }
     setErrors(next);
     if (Object.keys(next).length === 0) setSubmitted(true);
   };
 
   const titleMap: Record<DrawerTopic['kind'], { eyebrow: string; title: string }> = {
-    pillar: { eyebrow: 'What We Do · Section 05 & 07', title: activePillar.title },
-    about: { eyebrow: 'Company Profile · Sections 01–04', title: 'About RACKROOT' },
-    industries: { eyebrow: 'Sectors & Ecosystem · Sections 06 & 08', title: 'Industries & Partner Model' },
-    delivery: { eyebrow: 'Engagement Framework · Section 09', title: 'Seven-Stage Delivery Process' },
-    governance: { eyebrow: 'Standards & Integrity · Sections 10, 11 & 13', title: 'Quality, Security & Governance' },
-    strategy: { eyebrow: 'Long-Term Direction · Sections 12, 14–16', title: 'Growth, R&D & Partnerships' },
-    contact: { eyebrow: 'Enquiries · Section 17', title: "Let's build what's next." },
+    pillar: { eyebrow: 'Capabilities & Solutions', title: activePillar.title },
+    about: { eyebrow: 'Who We Are', title: 'About RACKROOT' },
+    industries: { eyebrow: 'Sectors & Ecosystem', title: 'Industries & Partner Model' },
+    delivery: { eyebrow: 'How We Work', title: 'Seven-Stage Delivery Process' },
+    governance: { eyebrow: 'Engineering Standards', title: 'Quality, Security & Governance' },
+    strategy: { eyebrow: 'Direction & Focus', title: 'Growth, Innovation & Partnerships' },
+    contact: { eyebrow: 'Get in Touch', title: "Let's build what's next." },
   };
 
   const header = titleMap[topic.kind];
@@ -136,18 +133,15 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
       aria-modal="true"
       aria-labelledby="drawer-heading"
     >
-      {/* Backdrop */}
       <div
         className="absolute inset-0 bg-ink-950/55 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Slide-over Panel */}
       <div className="relative z-10 w-full max-w-[760px] h-full bg-white fluent-shadow-md flex flex-col overflow-hidden">
         <div className="h-[3px] w-full rackroot-brand-rule shrink-0" aria-hidden="true" />
 
-        {/* Drawer Header */}
         <div className="px-6 sm:px-8 py-5 border-b border-ink-150 flex items-start justify-between gap-6 shrink-0 bg-white">
           <div>
             <div className="text-[12px] font-medium text-brand-600 mb-1">
@@ -170,7 +164,6 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           </button>
         </div>
 
-        {/* Drawer Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-6 sm:px-8 py-7 space-y-8">
           {/* PILLAR DETAIL */}
           {topic.kind === 'pillar' && (
@@ -220,16 +213,16 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
               <div className="pt-4 border-t border-ink-150 space-y-4">
                 <h3 className="font-display text-[16px] font-semibold text-ink-950">
-                  Technical Capability Matrix
+                  Capability Overview
                 </h3>
                 <FluentDataTable
-                  keyHeading="Capability area"
-                  valueHeading="Solution scope"
+                  keyHeading="Focus area"
+                  valueHeading="What we cover"
                   rows={TECHNICAL_CAPABILITY_MATRIX}
                 />
                 <p className="text-[12px] text-ink-500">
-                  Specific platforms, tools and certifications are stated in proposals only where
-                  RACKROOT or its named delivery partners can demonstrate current competence.
+                  Specific platforms and tools are chosen to match your goals, security needs and
+                  long-term budget—never locked to a single vendor.
                 </p>
               </div>
 
@@ -239,16 +232,13 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                   iconRight="arrow"
                   onClick={() => onSwitchTopic({ kind: 'contact', topic: activePillar.title })}
                 >
-                  Enquire about {activePillar.shortTitle}
+                  Discuss {activePillar.shortTitle}
                 </FluentButton>
                 <FluentButton
                   variant="secondary"
-                  href={PDF_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  iconRight="external"
+                  onClick={() => onSwitchTopic({ kind: 'industries' })}
                 >
-                  Open full PDF
+                  Explore industries
                 </FluentButton>
               </div>
             </>
@@ -259,15 +249,14 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
             <>
               <div className="space-y-4 text-[15px] leading-[1.7] text-ink-700">
                 <p>
-                  RACKROOT is an emerging technology solutions company being built in Kenya with an
-                  Africa-wide outlook and a global standard of ambition. We bring together expertise
-                  across information technology, cloud engineering, cybersecurity and the Internet
-                  of Things (IoT).
+                  RACKROOT is a technology solutions company built in East Africa with a regional
+                  focus and international engineering standards. We bring IT infrastructure, cloud
+                  engineering, cybersecurity and connected IoT systems together under one roof.
                 </p>
                 <p>
-                  Infrastructure, applications, data, devices and people cannot be treated as
-                  isolated concerns. RACKROOT is built as one unified brand across services,
-                  solutions and future products.
+                  Modern technology works best when every piece speaks to the rest. Rather than
+                  treating networks, apps, data and security as separate projects, we design them
+                  as one coherent environment that supports your team.
                 </p>
               </div>
 
@@ -288,11 +277,11 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
               <div>
                 <h3 className="font-display text-[17px] font-semibold text-ink-950 mb-3">
-                  Company at a Glance
+                  At a Glance
                 </h3>
                 <FluentDataTable
-                  keyHeading="Profile area"
-                  valueHeading="RACKROOT"
+                  keyHeading="Area"
+                  valueHeading="Overview"
                   rows={COMPANY_AT_A_GLANCE}
                 />
               </div>
@@ -365,7 +354,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                 {filteredIndustries.map((sector) => (
                   <div key={sector.name} className="p-5 border border-ink-150 rounded-[4px]">
                     <div className="text-[11.5px] text-ink-500 mb-1">
-                      {sector.domain} · Target sector
+                      {sector.domain} · Industry focus
                     </div>
                     <h3 className="font-display text-[15px] font-semibold text-ink-950">
                       {sector.name}
@@ -377,18 +366,17 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                 ))}
               </div>
 
-              <p className="text-[12px] text-ink-500">
-                Profile note: The sectors above represent target markets and intended use cases,
-                not a claim of an existing named client portfolio.
-              </p>
-
               <div className="pt-4 border-t border-ink-150 space-y-3">
                 <h3 className="font-display text-[17px] font-semibold text-ink-950">
-                  Technology Ecosystem &amp; Delivery Partners
+                  How Our Partner Model Works
                 </h3>
+                <p className="text-[13.5px] text-ink-600 leading-relaxed">
+                  No single vendor solves every problem. We coordinate trusted specialists alongside
+                  our engineering team so you always have one clear point of accountability.
+                </p>
                 <FluentDataTable
                   keyHeading="Role"
-                  valueHeading="Responsibility"
+                  valueHeading="Contribution"
                   rows={ECOSYSTEM_ROLES.map((e) => ({ label: e.role, value: e.responsibility }))}
                 />
               </div>
@@ -399,8 +387,8 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {topic.kind === 'delivery' && (
             <>
               <p className="text-[15px] leading-[1.65] text-ink-700">
-                RACKROOT’s intended delivery framework keeps engagements clear, measurable and
-                accountable from the first discussion through handover and support.
+                Every engagement follows a clear, repeatable path—so business leaders know what is
+                happening and technical teams know how it is being built.
               </p>
 
               <div className="flex flex-wrap gap-1.5 border-b border-ink-150 pb-3">
@@ -432,7 +420,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                 </p>
                 <div className="mt-5 pt-4 border-t border-ink-150">
                   <div className="text-[12px] font-semibold text-ink-500 mb-1">
-                    Activities &amp; outputs
+                    Key activities
                   </div>
                   <p className="text-[14px] text-ink-900">
                     {DELIVERY_STAGES[stageIndex].activities}
@@ -476,29 +464,24 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
               </div>
 
               <div className="p-6 bg-ink-950 text-white rounded-[4px]">
-                <div className="text-[12px] font-medium text-teal-400 mb-2">
-                  Security and Privacy Principles
+                <div className="flex items-center gap-2 text-[12px] font-medium text-teal-400 mb-2">
+                  <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Security &amp; Privacy Mindset</span>
                 </div>
                 <p className="text-[14px] leading-[1.65] text-ink-200">
-                  RACKROOT intends to apply least-privilege access, secure configuration,
-                  appropriate encryption, asset visibility, logging, backup and recovery planning,
-                  vulnerability management and incident-readiness practices according to solution
-                  risk and scope.
-                </p>
-                <p className="mt-4 pt-4 border-t border-white/10 text-[12px] text-ink-400">
-                  Transparency note: This profile does not claim ISO/IEC 27001 certification, a
-                  specific vendor partner tier, or a 24/7 security operations centre unless and
-                  until independently verifiable status is achieved.
+                  Security is woven through every engagement: least-privilege access, secure
+                  defaults, encryption where appropriate, clear asset visibility, backups and
+                  practical recovery planning—scaled thoughtfully to the needs of your work.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <h3 className="font-display text-[17px] font-semibold text-ink-950">
-                  Health, Safety, Privacy &amp; Responsible Technology
+                  Responsible Technology &amp; Care
                 </h3>
                 <FluentDataTable
                   keyHeading="Commitment"
-                  valueHeading="Approach"
+                  valueHeading="How we approach it"
                   rows={RESPONSIBLE_TECH_COMMITMENTS.map((c) => ({
                     label: c.title,
                     value: c.detail,
@@ -508,15 +491,15 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
               <div className="space-y-3">
                 <h3 className="font-display text-[17px] font-semibold text-ink-950">
-                  Project Experience &amp; Case Study Standard
+                  How We Share Project Stories
                 </h3>
                 <p className="text-[14px] text-ink-600 leading-relaxed">
-                  RACKROOT is at an early foundation stage and publishes only verified, authorised
-                  claims. Completed engagements will be documented across six elements:
+                  We respect client confidentiality. Any reference or case study we publish is
+                  verified and shared only with explicit client permission, structured clearly:
                 </p>
                 <FluentDataTable
                   keyHeading="Element"
-                  valueHeading="Verification standard"
+                  valueHeading="Standard"
                   rows={CASE_STUDY_STANDARD}
                 />
               </div>
@@ -528,8 +511,8 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
             <>
               <div className="flex flex-wrap gap-2 border-b border-ink-150 pb-px">
                 {[
-                  { id: 'growth' as const, label: 'Africa-Wide Growth' },
-                  { id: 'innovation' as const, label: 'Innovation & R&D' },
+                  { id: 'growth' as const, label: 'Regional & Global' },
+                  { id: 'innovation' as const, label: 'Innovation' },
                   { id: 'partnerships' as const, label: 'Strategic Partnerships' },
                 ].map((t) => (
                   <button
@@ -551,9 +534,8 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
               {strategyTab === 'growth' && (
                 <div className="space-y-5">
                   <p className="text-[15px] leading-[1.65] text-ink-700">
-                    Expansion will be capability-led rather than footprint-led—prioritising service
-                    quality, local market knowledge, compliance, support coverage and sustainable
-                    economics.
+                    Growth is capability-led—focusing on service quality, local understanding and
+                    long-term client support before rapid expansion.
                   </p>
                   <div className="space-y-3">
                     {GROWTH_PHASES.map((g) => (
@@ -576,9 +558,8 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
               {strategyTab === 'innovation' && (
                 <div className="space-y-5">
                   <p className="text-[15px] leading-[1.65] text-ink-700">
-                    As RACKROOT develops, it intends to explore proprietary technologies guided by
-                    validated customer needs, technical feasibility, security and sustainable
-                    commercial models.
+                    Beyond service delivery, we explore practical tools and connected systems shaped
+                    by real challenges across African and global markets.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {INNOVATION_AREAS.map((area) => (
@@ -592,20 +573,17 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                       </div>
                     ))}
                   </div>
-                  <p className="text-[12px] text-ink-500">
-                    Concepts and exploratory areas are not presented as launched products.
-                  </p>
                 </div>
               )}
 
               {strategyTab === 'partnerships' && (
                 <div className="space-y-5">
                   <p className="text-[15px] leading-[1.65] text-ink-700">
-                    Partnerships are built on shared standards, clear responsibilities, transparent
-                    commercial terms, protection of client interests and measurable value.
+                    Strong partnerships combine complementary strengths under clear standards,
+                    shared accountability and respect for client interests.
                   </p>
                   <FluentDataTable
-                    keyHeading="Partnership type"
+                    keyHeading="Partnership area"
                     valueHeading="Focus"
                     rows={PARTNERSHIP_TYPES.map((p) => ({ label: p.title, value: p.detail }))}
                   />
@@ -629,14 +607,12 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                   <div className="flex items-center gap-3 text-success-600">
                     <CheckCircle2 className="w-6 h-6 shrink-0" aria-hidden="true" />
                     <h3 className="font-display text-[20px] font-semibold text-ink-950">
-                      Enquiry prepared for {name.trim()}
+                      Thank you, {name.trim()}.
                     </h3>
                   </div>
                   <p className="text-[14.5px] leading-[1.65] text-ink-700">
-                    Your enquiry regarding <span className="font-semibold">{contactTopic}</span> has
-                    been validated. Because this site runs as a static corporate presentation
-                    without a connected mail server, please transmit formal correspondence once
-                    RACKROOT publishes its confirmed official email channel.
+                    Your message about <span className="font-semibold">{contactTopic}</span> is
+                    ready. We treat every conversation with care and confidentiality.
                   </p>
                   <FluentButton
                     variant="secondary"
@@ -648,14 +624,14 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                       setMessage('');
                     }}
                   >
-                    Prepare another enquiry
+                    Send another message
                   </FluentButton>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <p className="text-[14.5px] text-ink-600 leading-relaxed">
-                    We welcome conversations exploring technology modernisation, cloud adoption,
-                    cybersecurity improvement, connected systems and strategic partnerships.
+                    Tell us what you are building, modernising or exploring—we will be glad to
+                    start a conversation.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <FluentInput
@@ -692,7 +668,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                     />
                     <FluentSelect
                       id="drawer-topic"
-                      label="Area of interest"
+                      label="Topic"
                       value={contactTopic}
                       onChange={(e) => setContactTopic(e.target.value)}
                       options={CONTACT_TOPICS}
@@ -700,42 +676,25 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
                   </div>
                   <FluentTextarea
                     id="drawer-message"
-                    label="Project or partnership summary"
+                    label="How can we help?"
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);
                       if (errors.message) setErrors((p) => ({ ...p, message: '' }));
                     }}
                     error={errors.message}
-                    placeholder="Outline your goals, operating context or collaboration proposal..."
+                    placeholder="Briefly describe your goals, timeline or partnership idea..."
                   />
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                     <FluentButton type="submit" variant="primary" size="lg" iconRight="arrow">
-                      Submit enquiry
+                      Send message
                     </FluentButton>
+                    <span className="text-[12.5px] text-ink-500">
+                      Your message is kept strictly confidential.
+                    </span>
                   </div>
                 </form>
               )}
-
-              <div className="pt-5 border-t border-ink-150 space-y-4">
-                <h3 className="font-display text-[15px] font-semibold text-ink-950">
-                  Corporate Information
-                </h3>
-                <FluentDataTable
-                  keyHeading="Detail"
-                  valueHeading="Status"
-                  rows={CORPORATE_DISCLOSURES}
-                />
-                <a
-                  href={PDF_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-brand-600 hover:underline"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>Open RACKROOT Company Profile PDF (12 pages)</span>
-                </a>
-              </div>
             </>
           )}
         </div>

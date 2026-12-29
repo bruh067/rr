@@ -9,7 +9,6 @@ import {
   type ServicePillar,
 } from '../data/rackroot';
 
-export type AppView = 'corporate' | 'design-system';
 export type DrawerTopic =
   | { kind: 'pillar'; pillarId: ServicePillar['id'] }
   | { kind: 'about' }
@@ -20,8 +19,6 @@ export type DrawerTopic =
   | { kind: 'contact'; topic?: string };
 
 interface NavbarProps {
-  activeView: AppView;
-  onNavigateView: (view: AppView) => void;
   onOpenDrawer: (topic: DrawerTopic) => void;
 }
 
@@ -32,7 +29,7 @@ interface SearchResult {
   action: () => void;
 }
 
-export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps) {
+export function Navbar({ onOpenDrawer }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -55,7 +52,7 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
     return () => window.removeEventListener('keydown', onKey);
   }, [searchOpen]);
 
-  const navItems: { label: string; active?: boolean; onClick: () => void }[] = [
+  const navItems: { label: string; onClick: () => void }[] = [
     {
       label: 'Solutions',
       onClick: () => onOpenDrawer({ kind: 'pillar', pillarId: 'infrastructure' }),
@@ -69,13 +66,12 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
       onClick: () => onOpenDrawer({ kind: 'delivery' }),
     },
     {
-      label: 'About',
-      onClick: () => onOpenDrawer({ kind: 'about' }),
+      label: 'Partnerships',
+      onClick: () => onOpenDrawer({ kind: 'strategy', tab: 'partnerships' }),
     },
     {
-      label: 'Design System',
-      active: activeView === 'design-system',
-      onClick: () => onNavigateView('design-system'),
+      label: 'About',
+      onClick: () => onOpenDrawer({ kind: 'about' }),
     },
   ];
 
@@ -100,7 +96,7 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
     INDUSTRIES.forEach((ind) => {
       items.push({
         title: ind.name,
-        category: 'Industry Sector',
+        category: 'Industry',
         description: ind.focus,
         action: () => onOpenDrawer({ kind: 'industries' }),
       });
@@ -108,7 +104,7 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
     DELIVERY_STAGES.forEach((st, idx) => {
       items.push({
         title: `${st.step}. ${st.title}`,
-        category: 'Delivery Process',
+        category: 'How We Work',
         description: st.summary,
         action: () => onOpenDrawer({ kind: 'delivery', initialStage: idx }),
       });
@@ -116,7 +112,7 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
     INNOVATION_AREAS.forEach((area) => {
       items.push({
         title: area.title,
-        category: 'Innovation & R&D',
+        category: 'Innovation',
         description: area.detail,
         action: () => onOpenDrawer({ kind: 'strategy', tab: 'innovation' }),
       });
@@ -143,7 +139,6 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-14">
         {searchOpen ? (
-          /* Microsoft.com-style inline expanding header search bar */
           <div className="flex items-center gap-3 h-[54px] relative">
             <button
               type="button"
@@ -166,7 +161,7 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search solutions, capabilities, industries, delivery stages..."
+                placeholder="Search solutions, industries, how we work..."
                 className="w-full text-[13px] text-ink-900 placeholder:text-ink-500 bg-transparent focus:outline-none"
                 aria-label="Search RACKROOT"
               />
@@ -184,7 +179,6 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
               Cancel
             </button>
 
-            {/* Search Results Dropdown */}
             <div className="absolute left-0 right-0 top-[54px] bg-white border border-ink-150 fluent-shadow-md z-50 max-h-[380px] overflow-y-auto">
               {results.length === 0 ? (
                 <div className="px-5 py-6 text-[13px] text-ink-500">
@@ -215,11 +209,8 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
             </div>
           </div>
         ) : (
-          /* Microsoft.com-style 54px crisp navigation row */
           <div className="flex items-center justify-between gap-4 h-[54px]">
-            {/* Left Zone: Brand + Primary Links (Microsoft layout) */}
             <div className="flex items-center gap-7 min-w-0">
-              {/* Mobile hamburger */}
               <button
                 type="button"
                 className="lg:hidden inline-flex items-center justify-center w-9 h-9 text-ink-900 hover:bg-ink-50 cursor-pointer shrink-0"
@@ -234,7 +225,6 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
                 type="button"
                 onClick={() => {
                   setMobileOpen(false);
-                  onNavigateView('corporate');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-offset-4"
@@ -255,15 +245,7 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
                     key={item.label}
                     type="button"
                     onClick={item.onClick}
-                    className={`relative py-1 text-[13px] whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
-                      item.active
-                        ? 'text-ink-950 font-medium'
-                        : 'text-ink-700 hover:text-ink-950'
-                    } after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[2px] ${
-                      item.active
-                        ? 'after:bg-ink-950'
-                        : 'after:bg-transparent hover:after:bg-ink-950'
-                    }`}
+                    className="relative py-1 text-[13px] text-ink-700 hover:text-ink-950 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[2px] after:bg-transparent hover:after:bg-ink-950"
                   >
                     {item.label}
                   </button>
@@ -271,7 +253,6 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
               </nav>
             </div>
 
-            {/* Right Zone: Search + Contact */}
             <div className="flex items-center gap-4 sm:gap-5 shrink-0">
               <button
                 type="button"
@@ -301,7 +282,6 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
         )}
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-ink-150 bg-ink-50">
           <nav className="flex flex-col divide-y divide-ink-150" aria-label="Mobile navigation">
@@ -313,11 +293,7 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
                   setMobileOpen(false);
                   item.onClick();
                 }}
-                className={`w-full text-left px-6 py-4 text-[15px] cursor-pointer ${
-                  item.active
-                    ? 'text-brand-600 font-semibold bg-white'
-                    : 'text-ink-900 hover:bg-white'
-                }`}
+                className="w-full text-left px-6 py-4 text-[15px] text-ink-900 hover:bg-white cursor-pointer"
               >
                 {item.label}
               </button>
@@ -326,21 +302,11 @@ export function Navbar({ activeView, onNavigateView, onOpenDrawer }: NavbarProps
               type="button"
               onClick={() => {
                 setMobileOpen(false);
-                onOpenDrawer({ kind: 'strategy', tab: 'growth' });
-              }}
-              className="w-full text-left px-6 py-4 text-[15px] text-ink-900 hover:bg-white cursor-pointer"
-            >
-              Africa-Wide Strategy
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
                 onOpenDrawer({ kind: 'governance' });
               }}
               className="w-full text-left px-6 py-4 text-[15px] text-ink-900 hover:bg-white cursor-pointer"
             >
-              Quality &amp; Governance
+              Quality &amp; Security
             </button>
           </nav>
         </div>
