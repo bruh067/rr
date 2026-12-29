@@ -16,7 +16,7 @@ export function CookieBanner({ visible, onAcceptAll, onDecline, onEdit }: Cookie
     <aside
       role="region"
       aria-label="Cookie preferences"
-      className="pointer-events-auto w-[calc(100vw-1.75rem)] sm:w-[376px] rounded-[14px] fluent-acrylic overflow-hidden hero-card-enter"
+      className="panel-pop pointer-events-auto w-[calc(100vw-1.75rem)] sm:w-[376px] rounded-[14px] fluent-acrylic overflow-hidden"
     >
       <div className="p-4 sm:p-5">
         <h2 className="font-display text-[15px] font-semibold text-ink-950">
@@ -138,12 +138,12 @@ export function CookiePreferencesModal({
       aria-labelledby="cookie-modal-heading"
     >
       <div
-        className="absolute inset-0 bg-ink-900/40 backdrop-blur-[5px]"
+        className="backdrop-fade absolute inset-0 bg-ink-900/40 backdrop-blur-[5px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[740px] max-h-[92dvh] md:max-h-[90vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong hero-card-enter acrylic-scroll">
+      <div className="modal-enter relative z-10 w-full max-w-[740px] max-h-[92dvh] md:max-h-[90vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong acrylic-scroll">
         {/* Left RACKROOT Cobalt Summary Column — smooth, zero grids */}
         <div className="shrink-0 w-full md:w-[260px] md:max-h-[90vh] md:overflow-y-auto bg-brand-600 text-white p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 acrylic-scroll">
           <div>

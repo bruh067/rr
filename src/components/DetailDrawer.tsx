@@ -189,12 +189,12 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
       aria-labelledby="drawer-heading"
     >
       <div
-        className="absolute inset-0 bg-ink-900/40 backdrop-blur-[5px]"
+        className="backdrop-fade absolute inset-0 bg-ink-900/40 backdrop-blur-[5px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[960px] max-h-[92dvh] md:max-h-[88vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong hero-card-enter acrylic-scroll">
+      <div className="modal-enter relative z-10 w-full max-w-[960px] max-h-[92dvh] md:max-h-[88vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong acrylic-scroll">
         {/* Left Brand Cobalt Rail — smooth, zero grids */}
         <aside className="shrink-0 w-full md:w-[276px] md:max-h-[88vh] md:overflow-y-auto bg-brand-600 text-white p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 acrylic-scroll">
           <div className="space-y-3 sm:space-y-4">
@@ -460,7 +460,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
           {/* INDUSTRIES DETAIL */}
           {topic.kind === 'industries' && (
-            <div className="space-y-8">
+            <div key={industryFilter} className="hero-card-enter space-y-8">
               <div className="md:pr-10">
                 <div className="text-[12px] font-semibold text-ink-600 mb-4">
                   {industryFilter === 'All' ? 'All sectors' : industryFilter} · {filteredIndustries.length}
@@ -500,7 +500,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
           {/* DELIVERY PROCESS DETAIL */}
           {topic.kind === 'delivery' && (
             <div className="space-y-8">
-              <div className="md:pr-10 pb-6 border-b border-ink-900/12">
+              <div key={activeStage.step} className="hero-card-enter md:pr-10 pb-6 border-b border-ink-900/12">
                 <div className="font-mono text-[32px] font-medium text-brand-600 tabular-nums leading-none">
                   {activeStage.step}
                 </div>
@@ -590,7 +590,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
           {/* STRATEGY, INNOVATION & PARTNERSHIPS */}
           {topic.kind === 'strategy' && (
-            <div className="space-y-6">
+            <div key={strategyTab} className="hero-card-enter space-y-6">
               {strategyTab === 'growth' && (
                 <div className="md:pr-10 space-y-5">
                   <p className="text-[14.5px] leading-[1.62] text-ink-800">

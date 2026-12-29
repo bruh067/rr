@@ -123,7 +123,7 @@ export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }:
         <section
           role="dialog"
           aria-label="RACKROOT Assistant"
-          className="w-[calc(100vw-1.75rem)] sm:w-[384px] h-[min(496px,68dvh)] sm:h-[496px] max-h-[calc(100dvh-7.5rem)] sm:max-h-[calc(100dvh-10rem)] rounded-[14px] fluent-acrylic-strong flex flex-col overflow-hidden hero-card-enter"
+          className="panel-pop w-[calc(100vw-1.75rem)] sm:w-[384px] h-[min(496px,68dvh)] sm:h-[496px] max-h-[calc(100dvh-7.5rem)] sm:max-h-[calc(100dvh-10rem)] rounded-[14px] fluent-acrylic-strong flex flex-col overflow-hidden"
         >
           {/* Cobalt Brand Header — smooth, zero grids */}
           <div className="px-4 sm:px-5 py-3.5 sm:py-4 bg-brand-600 text-white flex items-center justify-between gap-3 shrink-0">
@@ -195,7 +195,7 @@ export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }:
               messages.map((m) => (
                 <div
                   key={m.id}
-                  className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                  className={`msg-enter flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
                     className={
@@ -269,7 +269,7 @@ export function ChatWidget({ onOpenDrawer, open: controlledOpen, onOpenChange }:
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? 'Close RACKROOT Assistant' : 'Open RACKROOT Assistant'}
-        className="w-[156px] sm:w-[164px] h-10 sm:h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+        className="float-launcher w-[156px] sm:w-[164px] h-10 sm:h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
       >
         {open ? (
           <>

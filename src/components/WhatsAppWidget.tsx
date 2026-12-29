@@ -26,7 +26,7 @@ export function WhatsAppButton({ onClick }: { onClick: () => void }) {
       type="button"
       onClick={onClick}
       aria-label="WhatsApp us"
-      className="pointer-events-auto w-[156px] sm:w-[164px] h-10 sm:h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0"
+      className="float-launcher pointer-events-auto w-[156px] sm:w-[164px] h-10 sm:h-11 px-3.5 sm:px-4 inline-flex items-center justify-center gap-2 text-ink-950 rounded-full fluent-acrylic-dark hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
     >
       <WhatsAppIcon className="w-[17px] h-[17px] text-[#157347] shrink-0" />
       <span className="text-[13.5px] font-semibold">WhatsApp us</span>
@@ -105,12 +105,12 @@ export function WhatsAppRequestModal({ open, onClose }: WhatsAppRequestModalProp
       aria-labelledby="whatsapp-modal-heading"
     >
       <div
-        className="absolute inset-0 bg-ink-900/40 backdrop-blur-[5px]"
+        className="backdrop-fade absolute inset-0 bg-ink-900/40 backdrop-blur-[5px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[780px] max-h-[92dvh] md:max-h-[90vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong hero-card-enter acrylic-scroll">
+      <div className="modal-enter relative z-10 w-full max-w-[780px] max-h-[92dvh] md:max-h-[90vh] rounded-[14px] overflow-y-auto overscroll-contain md:overflow-hidden flex flex-col md:flex-row fluent-acrylic-strong acrylic-scroll">
         {/* Left RACKROOT Cobalt Dispatch Column — smooth, zero grids */}
         <div className="shrink-0 w-full md:w-[290px] md:max-h-[90vh] md:overflow-y-auto bg-brand-600 text-white p-5 sm:p-7 flex flex-col justify-between gap-4 sm:gap-6 acrylic-scroll">
           <div>

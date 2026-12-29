@@ -33,7 +33,23 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      const y = window.scrollY;
+      const pct = scrollable > 0 ? Math.min(1, Math.max(0, y / scrollable)) : 0;
+      setScrollProgress(pct);
+      setScrolled(y > 16);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (searchOpen) {
@@ -134,8 +150,19 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
   }, [query, searchIndex]);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-ink-150">
-      <div className="h-[2px] w-full rackroot-brand-rule" aria-hidden="true" />
+    <header
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ease-out ${
+        scrolled
+          ? 'bg-white/90 backdrop-blur-md border-ink-150/80 shadow-[0_6px_22px_rgba(11,18,25,0.07)]'
+          : 'bg-white border-ink-150'
+      }`}
+    >
+      <div className="relative h-[2px] w-full bg-brand-100/70 overflow-hidden" aria-hidden="true">
+        <div
+          style={{ transform: `scaleX(${Math.max(0.08, scrollProgress)})` }}
+          className="h-full w-full origin-left rackroot-brand-rule transition-transform duration-150 ease-out"
+        />
+      </div>
 
       <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-14">
         {searchOpen ? (
@@ -179,7 +206,7 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
               Cancel
             </button>
 
-            <div className="absolute left-0 right-0 top-[54px] bg-white border border-ink-150 fluent-shadow-md z-50 max-h-[65dvh] sm:max-h-[380px] overflow-y-auto overscroll-contain">
+            <div className="nav-slide-down absolute left-0 right-0 top-[54px] bg-white border border-ink-150 fluent-shadow-md z-50 max-h-[65dvh] sm:max-h-[380px] overflow-y-auto overscroll-contain">
               {results.length === 0 ? (
                 <div className="px-5 py-6 text-[13px] text-ink-500">
                   No matching items found for “{query}”.
@@ -245,7 +272,7 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
                     key={item.label}
                     type="button"
                     onClick={item.onClick}
-                    className="relative py-1 text-[13px] text-ink-700 hover:text-ink-950 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[2px] after:bg-transparent hover:after:bg-ink-950"
+                    className="relative py-1 text-[13px] text-ink-700 hover:text-ink-950 whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-[2px] after:h-[2px] after:bg-brand-600 after:scale-x-0 after:origin-left hover:after:scale-x-100 after:transition-transform after:duration-200 after:ease-out"
                   >
                     {item.label}
                   </button>
@@ -283,7 +310,7 @@ export function Navbar({ onOpenDrawer }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-ink-150 bg-ink-50 max-h-[calc(100dvh-56px)] overflow-y-auto overscroll-contain">
+        <div className="nav-slide-down lg:hidden border-t border-ink-150 bg-ink-50 max-h-[calc(100dvh-56px)] overflow-y-auto overscroll-contain">
           <nav className="flex flex-col divide-y divide-ink-150" aria-label="Mobile navigation">
             {navItems.map((item) => (
               <button

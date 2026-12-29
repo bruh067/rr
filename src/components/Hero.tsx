@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ScrollParallax } from './ScrollParallax';
 import type { DrawerTopic } from './Navbar';
 
 interface HeroProps {
@@ -139,38 +140,56 @@ export function Hero({ onOpenDrawer }: HeroProps) {
       {/* Full-bleed edge-to-edge hero banner */}
       <div className="relative w-full overflow-hidden bg-gradient-to-br from-ink-950 via-brand-950 to-ink-900">
         <div className="relative w-full h-[220px] sm:h-[360px] lg:h-[520px] xl:h-[560px]">
-          {slides.map((slide, idx) =>
-            failedImages[slide.id] ? (
-              <div
-                key={slide.id}
-                aria-hidden={idx !== activeIndex}
-                className={`absolute inset-0 bg-gradient-to-br from-brand-700 via-brand-600 to-teal-600 transition-opacity duration-500 ${
-                  idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                }`}
-              />
-            ) : (
-              <img
-                key={slide.id}
-                src={slide.imageSrc}
-                alt={slide.imageAlt}
-                referrerPolicy="no-referrer"
-                loading={idx === 0 ? 'eager' : 'lazy'}
-                onError={() =>
-                  setFailedImages((prev) => ({
-                    ...prev,
-                    [slide.id]: true,
-                  }))
-                }
-                className={`absolute inset-0 w-full h-full object-cover object-center sm:object-right transition-opacity duration-500 ${
-                  idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
-                }`}
-              />
-            ),
-          )}
+          <ScrollParallax range={42}>
+            {slides.map((slide, idx) =>
+              failedImages[slide.id] ? (
+                <div
+                  key={slide.id}
+                  aria-hidden={idx !== activeIndex}
+                  className={`absolute inset-0 bg-gradient-to-br from-brand-700 via-brand-600 to-teal-600 transition-opacity duration-700 ${
+                    idx === activeIndex ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                  }`}
+                />
+              ) : (
+                <img
+                  key={slide.id}
+                  src={slide.imageSrc}
+                  alt={slide.imageAlt}
+                  referrerPolicy="no-referrer"
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  onError={() =>
+                    setFailedImages((prev) => ({
+                      ...prev,
+                      [slide.id]: true,
+                    }))
+                  }
+                  style={{
+                    animationPlayState: idx === activeIndex && !paused ? 'running' : 'paused',
+                  }}
+                  className={`absolute inset-0 w-full h-full object-cover object-center sm:object-right transition-opacity duration-700 ${
+                    idx === activeIndex
+                      ? 'opacity-100 hero-kenburns'
+                      : 'opacity-0 pointer-events-none'
+                  }`}
+                />
+              ),
+            )}
+          </ScrollParallax>
           <div
             className="absolute inset-0 bg-gradient-to-r from-ink-950/60 via-ink-950/15 to-transparent pointer-events-none"
             aria-hidden="true"
           />
+          {/* Subtle slide timer progress bar */}
+          <div
+            className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/15 pointer-events-none"
+            aria-hidden="true"
+          >
+            <div
+              key={current.id}
+              style={{ animationPlayState: paused ? 'paused' : 'running' }}
+              className="h-full rackroot-brand-rule hero-progress"
+            />
+          </div>
         </div>
 
         {/* Desktop floating crisp white overlay box on the left */}
@@ -196,7 +215,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
                   <button
                     type="button"
                     onClick={current.secondaryAction}
-                    className="inline-flex items-center gap-1 text-[14px] font-semibold text-brand-600 hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                    className="cta-arrow inline-flex items-center gap-1 text-[14px] font-semibold text-brand-600 hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
                   >
                     <span>{current.secondaryLabel}</span>
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -228,7 +247,7 @@ export function Hero({ onOpenDrawer }: HeroProps) {
             <button
               type="button"
               onClick={current.secondaryAction}
-              className="inline-flex items-center gap-1 text-[14px] font-semibold text-brand-600 hover:underline cursor-pointer whitespace-nowrap"
+              className="cta-arrow inline-flex items-center gap-1 text-[14px] font-semibold text-brand-600 hover:underline cursor-pointer whitespace-nowrap"
             >
               <span>{current.secondaryLabel}</span>
               <ChevronRight className="w-4 h-4" aria-hidden="true" />
