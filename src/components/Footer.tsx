@@ -3,9 +3,10 @@ import type { DrawerTopic } from './Navbar';
 
 interface FooterProps {
   onOpenDrawer: (topic: DrawerTopic) => void;
+  onOpenCookiePreferences: () => void;
 }
 
-export function Footer({ onOpenDrawer }: FooterProps) {
+export function Footer({ onOpenDrawer, onOpenCookiePreferences }: FooterProps) {
   const columns: {
     heading: string;
     links: { label: string; onClick: () => void }[];
@@ -134,6 +135,13 @@ export function Footer({ onOpenDrawer }: FooterProps) {
               className="hover:text-ink-950 hover:underline cursor-pointer"
             >
               Privacy &amp; Data Care
+            </button>
+            <button
+              type="button"
+              onClick={onOpenCookiePreferences}
+              className="hover:text-ink-950 hover:underline cursor-pointer"
+            >
+              Cookie preferences
             </button>
           </div>
 
