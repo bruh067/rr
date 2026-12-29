@@ -128,7 +128,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-heading"
@@ -139,7 +139,7 @@ export function DetailDrawer({ topic, onClose, onSwitchTopic }: DetailDrawerProp
         aria-hidden="true"
       />
 
-      <div className="relative z-10 w-full max-w-[760px] h-full bg-white fluent-shadow-md flex flex-col overflow-hidden">
+      <div className="relative z-10 w-full max-w-[800px] max-h-[90vh] sm:max-h-[86vh] bg-white rounded-[4px] fluent-shadow-md flex flex-col overflow-hidden hero-card-enter">
         <div className="h-[3px] w-full rackroot-brand-rule shrink-0" aria-hidden="true" />
 
         <div className="px-6 sm:px-8 py-5 border-b border-ink-150 flex items-start justify-between gap-6 shrink-0 bg-white">
